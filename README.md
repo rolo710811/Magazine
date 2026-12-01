@@ -2,15 +2,21 @@
 
 **DOF = Depth of Field**
 
-An independent digital photography magazine celebrating emerging photographers, visual culture and creative voices across the Niagara Region, Ontario.
+An independent, English-language monthly digital photography magazine created in the Niagara Region, Ontario.
 
-## Editorial sections
-- Emerging Photographers — Niagara College, Brock University and the wider Niagara community.
-- The Experts Speak — interviews, perspectives and professional insight.
+## Editorial format
+- One curated magazine edition delivered by email each month.
+- A visual, editorial presentation designed for desktop and mobile.
+- A permanent online archive of published editions.
+- Emerging Photographer Spotlight — a featured photographer and interview in each issue.
+- The Experts Speak — professional perspectives and conversations.
 - Tips & Tricks — practical photography knowledge.
 - Photography History — photographers, movements and milestones.
 - New Trends — contemporary practice, technology and equipment.
-- Photographer of the Week — a weekly interview and portfolio feature.
+- Photo essays and opportunities for Niagara's creative community.
+
+## Distribution
+The website is the public home and archive for DOF. Email delivery and subscriber registration will be connected through an email newsletter provider before the sign-up form is activated. The current page clearly indicates that registration is coming soon; it does not collect or store email addresses yet.
 
 ## Visual identity
 Inspired by Niagara's Garden City character: deep blue, botanical green, sage and warm paper tones.
