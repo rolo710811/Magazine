@@ -1,0 +1,2 @@
+# Magazine
+Virtual Photography Magazine
