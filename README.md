@@ -1,2 +1,2 @@
-# Magazine
+# DOF Magazine
 Virtual Photography Magazine
