@@ -1,5 +1,57 @@
 (function(){
   function init(){
+    // Add a consistent, accessible breadcrumb to every internal DOF page.
+    const internalHeader=document.querySelector('.p-header');
+    const pageMain=document.querySelector('main');
+    if(internalHeader && pageMain && !document.querySelector('.dof-breadcrumb')){
+      const file=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+      const routes={
+        'learn.html':[['Home','index.html'],['Learn',null]],
+        'magazine.html':[['Home','index.html'],['Magazine',null]],
+        'tutorials.html':[['Home','index.html'],['Explore','magazine.html'],['Tutorials & Tech Tips',null]],
+        'reviews.html':[['Home','index.html'],['Explore','magazine.html'],['Equipment & Software Reviews',null]],
+        'photo-stories.html':[['Home','index.html'],['Explore','magazine.html'],['Photo Stories & Galleries',null]],
+        'interviews.html':[['Home','index.html'],['Explore','magazine.html'],['Photographer Interviews',null]],
+        'behind-the-image.html':[['Home','index.html'],['Explore','magazine.html'],['Stories Behind the Images',null]],
+        'photo-essays.html':[['Home','index.html'],['Explore','magazine.html'],['Reports & Photo Essays',null]],
+        'opinion.html':[['Home','index.html'],['Explore','magazine.html'],['Opinion & Debate',null]],
+        'resources.html':[['Home','index.html'],['Community','community.html'],['Resources & Events',null]],
+        'community.html':[['Home','index.html'],['Community',null]],
+        'artists.html':[['Home','index.html'],['Community','community.html'],['Artists',null]],
+        'vip.html':[['Home','index.html'],['Community','community.html'],['Artist VIP',null]],
+        'market.html':[['Home','index.html'],['Market',null]],
+        'artist-store.html':[['Home','index.html'],['Market','market.html'],['Artist Store',null]],
+        'auth.html':[['Home','index.html'],['Join DOF',null]],
+        'dashboard.html':[['Home','index.html'],['Account','dashboard.html'],['Dashboard',null]],
+        'blog.html':[['Home','index.html'],['Journal',null]],
+        'article.html':[['Home','index.html'],['Journal','blog.html'],['Article',null]],
+        'editor.html':[['Home','index.html'],['Editorial Desk',null]]
+      };
+      const crumbs=routes[file];
+      if(crumbs){
+        const nav=document.createElement('nav');
+        nav.className='dof-breadcrumb';
+        nav.setAttribute('aria-label','Breadcrumb');
+        const list=document.createElement('ol');
+        crumbs.forEach((item,index)=>{
+          const li=document.createElement('li');
+          if(index===crumbs.length-1){
+            const current=document.createElement('span');
+            current.setAttribute('aria-current','page');
+            current.textContent=item[0];
+            li.appendChild(current);
+          }else{
+            const link=document.createElement('a');
+            link.href=item[1];
+            link.textContent=item[0];
+            li.appendChild(link);
+          }
+          list.appendChild(li);
+        });
+        nav.appendChild(list);
+        internalHeader.insertAdjacentElement('afterend',nav);
+      }
+    }
 const installBtn=document.querySelector('[data-install]');
   let deferred=null;
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(installBtn)installBtn.hidden=false});
