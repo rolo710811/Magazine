@@ -51,36 +51,6 @@
             <button class="p-button" id="save-profile" type="submit">Save profile</button>
           </form>
           <p id="dashboard-status" class="auth-status" role="status" aria-live="polite"></p>
-          <section class="dashboard-panel gallery-panel" id="my-gallery">
-            <span class="p-kicker">02 / PORTFOLIO</span>
-            <h2>My Gallery</h2>
-            <p class="p-intro">Share selected photographs and artworks with the DOF community. Only upload images you own or are authorized to publish.</p>
-            <form id="work-form" class="auth-form gallery-form">
-              <label>Artwork title<input id="work-title" name="title" type="text" maxlength="140" required placeholder="Title of your photograph or artwork"></label>
-              <label>Category
-                <select id="work-category" name="category">
-                  <option value="Photography">Photography</option>
-                  <option value="Fine Art">Fine Art</option>
-                  <option value="Digital Art">Digital Art</option>
-                  <option value="Illustration">Illustration</option>
-                  <option value="Mixed Media">Mixed Media</option>
-                  <option value="Other">Other</option>
-                </select>
-              </label>
-              <label>Description<textarea id="work-description" name="description" rows="3" maxlength="1200" placeholder="A few words about this work (optional)."></textarea></label>
-              <label>Image file<input id="work-file" name="image" type="file" accept="image/jpeg,image/png,image/webp" required></label>
-              <p class="p-note">JPG, PNG or WebP · Maximum 10 MB per image.</p>
-              <label>Display
-                <select id="work-visibility" name="visibility">
-                  <option value="public">Public — visible in your portfolio</option>
-                  <option value="private">Private — only you can see it</option>
-                </select>
-              </label>
-              <button class="p-button" id="upload-work" type="submit">Upload artwork</button>
-            </form>
-            <p id="gallery-status" class="auth-status" role="status" aria-live="polite"></p>
-            <div id="gallery-grid" class="gallery-grid" aria-live="polite"><p class="p-note">Loading your gallery…</p></div>
-          </section>
         </section>
         <aside class="dashboard-side">
           <section class="dashboard-panel">
@@ -102,6 +72,36 @@
           </section>
         </aside>
       </div>
+            <section class="dashboard-panel gallery-panel" id="my-gallery">
+        <span class="p-kicker">02 / PORTFOLIO</span>
+        <h2>My Gallery</h2>
+        <p class="p-intro">Share selected photographs and artworks with the DOF community. Only upload images you own or are authorized to publish.</p>
+        <form id="work-form" class="auth-form gallery-form">
+          <label>Artwork title<input id="work-title" name="title" type="text" maxlength="140" required placeholder="Title of your photograph or artwork"></label>
+          <label>Category
+            <select id="work-category" name="category">
+              <option value="Photography">Photography</option>
+              <option value="Fine Art">Fine Art</option>
+              <option value="Digital Art">Digital Art</option>
+              <option value="Illustration">Illustration</option>
+              <option value="Mixed Media">Mixed Media</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label>Description<textarea id="work-description" name="description" rows="3" maxlength="1200" placeholder="A few words about this work (optional)."></textarea></label>
+          <label>Image file<input id="work-file" name="image" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+          <p class="p-note">JPG, PNG or WebP · Maximum 10 MB per image.</p>
+          <label>Display
+            <select id="work-visibility" name="visibility">
+              <option value="public">Public — visible in your portfolio</option>
+              <option value="private">Private — only you can see it</option>
+            </select>
+          </label>
+          <button class="p-button" id="upload-work" type="submit">Upload artwork</button>
+        </form>
+        <p id="gallery-status" class="auth-status" role="status" aria-live="polite"></p>
+        <div id="gallery-grid" class="gallery-grid" aria-live="polite"><p class="p-note">Loading your gallery…</p></div>
+      </section>
     </section>
   </main>
   <footer class="p-footer"><a href="index.html">DOF MAGAZINE</a><span>DEPTH OF FIELD · NIAGARA REGION</span><a href="artists.html">ARTIST DIRECTORY</a></footer>
