@@ -47,7 +47,7 @@
             <label>Location<input id="profile-location" name="location" type="text" maxlength="120" placeholder="City, region, country"></label>
             <label>Website or portfolio URL<input id="profile-website" name="website" type="url" maxlength="500" placeholder="https://"></label>
             <label>Profile image URL<input id="profile-image" name="profile_image" type="url" maxlength="1000" placeholder="https://"></label>
-            <p class="p-note">For this first version, profile images are linked by URL. Secure image uploads and portfolio galleries will be added after storage permissions are configured.</p>
+            <p class="p-note">For this first version, profile images are linked by URL. Artwork uploads are managed separately in My Gallery.</p>
             <button class="p-button" id="save-profile" type="submit">Save profile</button>
           </form>
           <p id="dashboard-status" class="auth-status" role="status" aria-live="polite"></p>
@@ -67,8 +67,8 @@
           </section>
           <section class="dashboard-panel dashboard-coming">
             <span class="p-kicker">COMING NEXT</span>
-            <h2>Portfolio & galleries</h2>
-            <p class="p-intro">Image uploads, gallery organization, artwork listings and sales management are not active yet. They will be enabled after secure file storage and marketplace rules are in place.</p>
+            <h2>Market listings & sales</h2>
+            <p class="p-intro">Your portfolio gallery is now available. Artwork listings, payments and sales management will be added in a later stage.</p>
           </section>
         </aside>
       </div>
@@ -91,12 +91,6 @@
           <label>Description<textarea id="work-description" name="description" rows="3" maxlength="1200" placeholder="A few words about this work (optional)."></textarea></label>
           <label>Image file<input id="work-file" name="image" type="file" accept="image/jpeg,image/png,image/webp" required></label>
           <p class="p-note">JPG, PNG or WebP · Maximum 10 MB per image.</p>
-          <label>Display
-            <select id="work-visibility" name="visibility">
-              <option value="public">Public — visible in your portfolio</option>
-              <option value="private">Private — only you can see it</option>
-            </select>
-          </label>
           <button class="p-button" id="upload-work" type="submit">Upload artwork</button>
         </form>
         <p id="gallery-status" class="auth-status" role="status" aria-live="polite"></p>
