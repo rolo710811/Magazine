@@ -9,3 +9,24 @@
 
 /* Make the artwork file picker unmistakable and easy to use */
 .gallery-form .gallery-file-label{grid-column:1/-1;gap:10px}.gallery-form input[type=file]{display:block;width:100%;min-height:54px;padding:10px 12px;border:1px dashed #668278;background:#f3f6f1;color:var(--ink);font:13px var(--sans);cursor:pointer}.gallery-form input[type=file]::file-selector-button{margin-right:14px;padding:11px 16px;border:0;background:var(--blue);color:#fff;font:700 11px var(--sans);letter-spacing:.5px;cursor:pointer}.gallery-file-help{font-size:11px;font-weight:400;letter-spacing:0;color:#657779}
+
+/* Public artist directory */
+.artist-directory{display:grid;gap:28px;margin-top:30px}
+.artist-profile-card{background:#fff;border:1px solid var(--line);padding:clamp(20px,3vw,32px)}
+.artist-profile-head{display:flex;align-items:flex-start;gap:20px}
+.artist-avatar{width:84px;height:84px;flex:0 0 84px;object-fit:cover;border-radius:50%;background:#e5ece4}
+.artist-avatar-placeholder{display:grid;place-items:center;font:500 30px var(--serif);color:var(--green)}
+.artist-profile-meta{min-width:0;flex:1}
+.artist-profile-meta h3{font:500 27px var(--serif);margin:4px 0 7px}
+.artist-location{font-size:11px;color:#647879}
+.artist-bio{font-size:12px;line-height:1.8;color:#647879;max-width:760px;margin:18px 0}
+.artist-profile-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+.artist-profile-links a{font-size:10px;font-weight:700;color:var(--blue);text-decoration:underline}
+.artist-work-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.artist-work-item{min-width:0;background:#f3f6f1}
+.artist-work-item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.artist-work-item h4{font:500 15px var(--serif);margin:10px 10px 5px;overflow-wrap:anywhere}
+.artist-work-item p{font-size:10px;color:#647879;margin:0 10px 12px;line-height:1.6}
+.artist-no-works{font-size:11px;color:#647879;padding:14px;background:#f3f6f1;margin-top:18px}
+.artist-directory-empty{padding:28px;background:#fff;border:1px solid var(--line);font-size:13px;color:#647879}
+@media(max-width:700px){.artist-work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.artist-profile-head{gap:14px}.artist-avatar{width:64px;height:64px;flex-basis:64px}}
