@@ -7,6 +7,10 @@
   const uploadButton = document.getElementById("upload-work");
   const signOutButton = document.getElementById("sign-out");
   const galleryGrid = document.getElementById("gallery-grid");
+  const marketForm = document.getElementById("market-product-form");
+  const marketSellerStatus = document.getElementById("market-seller-status");
+  const marketSellerList = document.getElementById("market-seller-list");
+  const marketSaveButton = document.getElementById("save-market-product");
   const fields = {
     name: document.getElementById("profile-name"),
     bio: document.getElementById("profile-bio"),
@@ -66,7 +70,17 @@
     } else {
       fillProfile(profile);
     }
+    configureMarket(profileMembership());
     await loadWorks();
+    await loadMarketListings();
+  }
+
+  let isVipSeller = false;
+  function profileMembership() { return isVipSeller ? "vip" : "free"; }
+  function configureMarket(membershipType) {
+    isVipSeller = String(membershipType || "").toLowerCase() === "vip";
+    document.getElementById("market-vip-locked").hidden = isVipSeller;
+    document.getElementById("market-seller-tools").hidden = !isVipSeller;
   }
 
   function fillProfile(profile) {
@@ -75,7 +89,8 @@
     fields.location.value = profile.location || "";
     fields.website.value = profile.website || "";
     fields.image.value = profile.profile_image || "";
-    const membership = profile.membership_type === "vip" ? "DOF VIP" : "FREE ARTIST";
+    const membership = String(profile.membership_type || "").toLowerCase() === "vip" ? "DOF VIP" : "FREE ARTIST";
+    configureMarket(profile.membership_type);
     document.getElementById("membership-label").textContent = membership;
     document.getElementById("membership-title").textContent =
       membership === "DOF VIP" ? "DOF VIP membership" : "Free artist profile";
@@ -190,6 +205,139 @@
     message(galleryStatus, "Artwork removed.", "success");
     await loadWorks();
   });
+
+
+  const marketImageTypes = ["image/jpeg", "image/png", "image/webp"];
+  const marketMaxImageSize = 10 * 1024 * 1024;
+  function marketMessage(text, kind) {
+    if (marketSellerStatus) {
+      marketSellerStatus.textContent = text;
+      marketSellerStatus.className = "auth-status" + (kind ? " " + kind : "");
+    }
+  }
+  function marketMoney(value, currency) {
+    return new Intl.NumberFormat("en-CA", { style: "currency", currency: currency || "CAD" }).format(Number(value));
+  }
+  function toggleMarketTypeFields() {
+    const digital = document.getElementById("market-product-type").value === "digital";
+    document.getElementById("market-physical-fields").hidden = digital;
+    document.getElementById("market-digital-fields").hidden = !digital;
+  }
+  async function loadMarketListings() {
+    if (!currentUser || !isVipSeller || !marketSellerList) return;
+    const { data, error } = await client.from("market_products")
+      .select("id,title,product_type,category,price,currency,image_path,status,created_at")
+      .eq("seller_id", currentUser.id).order("created_at", { ascending: false });
+    if (error) {
+      marketSellerList.innerHTML = '<p class="p-note">We could not load your Market listings: ' + safeText(error.message) + '</p>';
+      return;
+    }
+    if (!data || !data.length) {
+      marketSellerList.innerHTML = '<p class="p-note market-empty-seller">You have not created any Market listings yet. Use the form above to add your first product.</p>';
+      return;
+    }
+    marketSellerList.innerHTML = data.map(product => {
+      const imageUrl = product.image_path ? client.storage.from("market-product-images").getPublicUrl(product.image_path).data.publicUrl : "";
+      const stateLabel = product.status.toUpperCase();
+      const nextStatus = product.status === "published" ? "draft" : "published";
+      const actionLabel = product.status === "published" ? "Unpublish" : "Publish";
+      return '<article class="market-seller-item">' +
+        (imageUrl ? '<img src="' + safeText(imageUrl) + '" alt="' + safeText(product.title) + '" loading="lazy">' : '<div class="market-seller-no-image">DOF</div>') +
+        '<div class="market-seller-item-info"><span class="p-kicker">' + safeText(product.product_type) + ' / ' + safeText(product.category) + ' / ' + stateLabel + '</span>' +
+        '<h4>' + safeText(product.title) + '</h4><strong>' + marketMoney(product.price, product.currency) + '</strong></div>' +
+        '<div class="market-seller-item-actions">' +
+        (product.status === "archived" || product.status === "sold" ? '' : '<button type="button" class="market-manage-button" data-market-status="' + safeText(product.id) + '" data-next-status="' + nextStatus + '">' + actionLabel + '</button>') +
+        '<button type="button" class="market-remove-button" data-market-delete="' + safeText(product.id) + '">Remove</button></div></article>';
+    }).join("");
+  }
+  if (marketForm) {
+    document.getElementById("market-product-type").addEventListener("change", toggleMarketTypeFields);
+    marketForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+      if (!currentUser || !isVipSeller) {
+        marketMessage("DOF VIP membership is required to create a Market listing.", "error");
+        return;
+      }
+      const imageFile = document.getElementById("market-product-image").files[0];
+      if (imageFile && !marketImageTypes.includes(imageFile.type)) {
+        marketMessage("Please use a JPG, PNG or WebP product image.", "error"); return;
+      }
+      if (imageFile && imageFile.size > marketMaxImageSize) {
+        marketMessage("The product image is larger than 10 MB. Please choose a smaller file.", "error"); return;
+      }
+      marketSaveButton.disabled = true;
+      marketMessage("Saving your product listing…", "pending");
+      let imagePath = null;
+      try {
+        if (imageFile) {
+          const ext = imageFile.type === "image/jpeg" ? "jpg" : imageFile.type.split("/")[1];
+          imagePath = currentUser.id + "/" + crypto.randomUUID() + "." + ext;
+          const { error: uploadError } = await client.storage.from("market-product-images").upload(imagePath, imageFile, {
+            cacheControl: "3600", upsert: false, contentType: imageFile.type
+          });
+          if (uploadError) throw uploadError;
+        }
+        const productType = document.getElementById("market-product-type").value;
+        const product = {
+          seller_id: currentUser.id,
+          title: document.getElementById("market-product-title").value.trim(),
+          description: document.getElementById("market-product-description").value.trim(),
+          product_type: productType,
+          category: document.getElementById("market-product-category").value,
+          price: Number(document.getElementById("market-product-price").value),
+          currency: "CAD",
+          image_path: imagePath,
+          dimensions: productType === "physical" ? document.getElementById("market-product-dimensions").value.trim() || null : null,
+          edition_details: productType === "physical" ? document.getElementById("market-product-edition").value.trim() || null : null,
+          delivery_details: productType === "physical" ? document.getElementById("market-product-delivery").value.trim() || null : null,
+          digital_format: productType === "digital" ? document.getElementById("market-product-format").value.trim() || null : null,
+          licence_terms: productType === "digital" ? document.getElementById("market-product-licence").value.trim() || null : null,
+          status: document.getElementById("market-product-status").value
+        };
+        const { error: insertError } = await client.from("market_products").insert(product);
+        if (insertError) throw insertError;
+        marketForm.reset();
+        toggleMarketTypeFields();
+        marketMessage(product.status === "published" ? "Your listing has been published in DOF Market." : "Your product has been saved as a draft.", "success");
+        await loadMarketListings();
+      } catch (error) {
+        if (imagePath) await client.storage.from("market-product-images").remove([imagePath]);
+        marketMessage("Could not save your listing: " + (error.message || "Please try again."), "error");
+      } finally {
+        marketSaveButton.disabled = false;
+      }
+    });
+    marketSellerList.addEventListener("click", async function(event) {
+      const statusButton = event.target.closest("[data-market-status]");
+      const deleteButton = event.target.closest("[data-market-delete]");
+      if (!currentUser || !isVipSeller) return;
+      if (statusButton) {
+        statusButton.disabled = true;
+        const id = statusButton.getAttribute("data-market-status");
+        const nextStatus = statusButton.getAttribute("data-next-status");
+        const { error } = await client.from("market_products").update({ status: nextStatus, updated_at: new Date().toISOString() }).eq("id", id).eq("seller_id", currentUser.id);
+        if (error) marketMessage("Could not update listing: " + error.message, "error");
+        else marketMessage(nextStatus === "published" ? "Your listing is now published." : "Your listing is now a draft and is hidden from the public Market.", "success");
+        await loadMarketListings();
+      } else if (deleteButton) {
+        if (!window.confirm("Permanently remove this Market listing?")) return;
+        deleteButton.disabled = true;
+        const id = deleteButton.getAttribute("data-market-delete");
+        const { data: product, error: readError } = await client.from("market_products").select("image_path").eq("id", id).eq("seller_id", currentUser.id).single();
+        if (readError || !product) {
+          marketMessage("We could not find this listing.", "error");
+          await loadMarketListings(); return;
+        }
+        const { error } = await client.from("market_products").delete().eq("id", id).eq("seller_id", currentUser.id);
+        if (error) marketMessage("Could not remove listing: " + error.message, "error");
+        else {
+          if (product.image_path) await client.storage.from("market-product-images").remove([product.image_path]);
+          marketMessage("Your Market listing has been removed.", "success");
+        }
+        await loadMarketListings();
+      }
+    });
+  }
 
   signOutButton.addEventListener("click", async function () {
     signOutButton.disabled = true;
