@@ -1,32 +1,31 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102f3a"><meta name="description" content="Discover physical and digital photography and art from DOF creators.">
+<meta name="theme-color" content="#102f3a"><meta name="description" content="Discover original photography and visual art from DOF artists.">
 <title>DOF Market | Art & Photography</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="images/dof-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="platform.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
 <script src="platform.js" defer></script><script src="market.js" defer></script>
-</head>
-<body>
+</head><body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="p-header"><a class="p-brand" href="index.html">DOF<span>.</span></a>
-<nav class="p-nav" aria-label="Main navigation"><a href="index.html">Magazine</a><a href="artists.html">Artists</a><a href="market.html">Market</a><a href="blog.html">Journal</a><a href="vip.html">Membership</a><a href="auth.html">Sign in</a></nav>
+<nav class="p-nav" aria-label="Main navigation"><a href="index.html">Magazine</a><a href="artists.html">Artists</a><a class="active" href="market.html">Market</a><a href="blog.html">Journal</a><a href="vip.html">Membership</a><a href="auth.html">Sign in</a></nav>
 <div class="p-actions"><button class="p-button secondary p-install" data-install>Install app</button><a class="p-button" href="vip.html">Become a VIP seller</a></div></header>
-<main id="main" class="p-main">
-<section class="p-hero"><span class="p-kicker">DOF MARKET / ARTIST-LED COMMERCE</span><h1>Bring art home.<br><em>Support the artist.</em></h1>
-<p>A curated marketplace for original photography and visual art. Discover physical works to collect and digital creations to download or license, directly from participating creators.</p><span class="p-pill">CURATED BY DOF · SELLERS: VIP ARTISTS</span></section>
-<section class="p-wrap"><h2 class="p-heading">Discover the collection.</h2><p class="p-intro">Explore physical editions and digital works from DOF VIP artists. Each listing will explain the format, delivery and permitted use before a purchase can be made.</p>
-<div class="market-toolbar" aria-label="Filter market products"><input id="market-search" type="search" placeholder="Search works, artists or subjects" aria-label="Search products">
-<select id="market-type" aria-label="Filter by product type"><option value="all">All formats</option><option value="physical">Physical works</option><option value="digital">Digital works</option></select>
-<select id="market-category" aria-label="Filter by category"><option value="all">All categories</option></select></div>
-<p id="market-status" class="p-note" role="status" aria-live="polite">Preparing the collection…</p>
-<div id="market-grid" class="market-grid" aria-live="polite"><div class="market-empty">DOF Market is preparing its first collection.</div></div>
+<main id="main" class="p-main market-page">
+<section class="market-masthead"><div class="market-masthead-copy"><span class="p-kicker">DOF MARKET / ARTIST-LED COMMERCE</span><h1>Art worth<br><em>looking closer.</em></h1><p>Discover original photography and visual art made by independent creators. Collect a physical piece, explore a digital edition and meet the artist behind every work.</p><a class="market-text-link" href="#market-collection">EXPLORE THE COLLECTION <span>↓</span></a></div>
+<div class="market-masthead-art"><img src="images/market-demo-coast.svg" alt="Illustrative abstract coastal landscape artwork"><span class="market-art-caption">A PLACE BETWEEN TIDES · DEMO ARTWORK</span><span class="market-side-note">DEPTH OF FIELD / NIAGARA</span></div></section>
+<section class="market-trust-strip"><span>CURATED CREATIVE WORK</span><span>DIRECT FROM DOF ARTISTS</span><span>PHYSICAL & DIGITAL</span><span>SELLERS: DOF VIP MEMBERS</span></section>
+<section class="p-wrap market-collection" id="market-collection"><div class="market-section-head"><div><span class="p-kicker">THE DOF COLLECTION</span><h2 class="p-heading">Find something<br><em>that stays with you.</em></h2></div><p class="p-intro">Every work has a story. Browse by format or subject, then open an artist's page to discover more of their practice.</p></div>
+<div class="market-toolbar" aria-label="Filter market products"><label class="market-search-wrap"><span>SEARCH THE COLLECTION</span><input id="market-search" type="search" placeholder="Search art, photography or artists" aria-label="Search products"></label>
+<label><span>FORMAT</span><select id="market-type" aria-label="Filter by product type"><option value="all">All formats</option><option value="physical">Physical works</option><option value="digital">Digital works</option></select></label>
+<label><span>CATEGORY</span><select id="market-category" aria-label="Filter by category"><option value="all">All categories</option></select></label></div>
+<p id="market-status" class="p-note market-live-status" role="status" aria-live="polite">Preparing the collection…</p>
+<div id="market-grid" class="market-grid" aria-live="polite"></div>
+<div class="market-demo-note" id="market-demo-note" hidden><span>VISUAL PREVIEW</span> These sample cards demonstrate the DOF Market layout. They are not real listings and cannot be purchased.</div>
 </section>
-<section class="p-band"><div><h2>Are you ready to sell?</h2><p>Market listings are reserved for DOF VIP artists. Free members can continue sharing work in their public portfolio and upgrade when they are ready to sell.</p></div><a class="p-button" href="vip.html">Explore DOF VIP</a></section>
-<section class="p-wrap"><span class="p-kicker">A NOTE ON RIGHTS & TRANSACTIONS</span><p class="p-intro">Artists retain copyright in their work. Product listings must state whether a work is physical or digital and define any licence granted to the buyer. Checkout, taxes, shipping, digital delivery, refunds and seller payouts will be activated only after the required payment and legal workflows are configured.</p></section>
-</main>
-<footer class="p-footer"><a href="index.html">DOF MAGAZINE</a><span>DEPTH OF FIELD · NIAGARA REGION</span><a href="artists.html">ARTIST DIRECTORY</a></footer>
-</body></html>
+<section class="market-artist-callout"><div class="market-callout-image"><img src="images/market-demo-studio.svg" alt="Illustrative artist studio still life"></div><div><span class="p-kicker">MADE BY ARTISTS, FOR COLLECTORS</span><h2>Meet the mind<br>behind the image.</h2><p>DOF Market brings the work and the maker closer together. Visit an artist's page, explore their portfolio and learn what inspires their practice.</p><a href="artists.html" class="market-text-link">MEET THE ARTISTS ↗</a></div></section>
+<section class="p-band market-sell-band"><div><span class="p-kicker">YOUR WORK. YOUR STORY.</span><h2>Ready to bring your work to market?</h2><p>Build your free artist profile and portfolio, then join DOF VIP to create product listings in the DOF Market.</p></div><a class="p-button" href="vip.html">Explore DOF VIP</a></section>
+<section class="p-wrap market-rights"><span class="p-kicker">A NOTE ON RIGHTS & TRANSACTIONS</span><p class="p-intro">Artists retain copyright in their work. Each listing should explain its format, delivery and licence terms. Checkout, taxes, shipping, digital delivery, refunds and seller payouts are not active yet. DOF Market is currently a catalogue and discovery experience.</p></section>
+</main><footer class="p-footer"><a href="index.html">DOF MAGAZINE</a><span>DEPTH OF FIELD · NIAGARA REGION</span><a href="artists.html">ARTIST DIRECTORY</a></footer></body></html>
