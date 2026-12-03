@@ -6,7 +6,7 @@ const installBtn=document.querySelector('[data-install]');
   if(installBtn)installBtn.addEventListener('click',async()=>{if(!deferred){alert('To install DOF, use your browser menu and choose “Install app” or “Add to Home Screen”.');return}deferred.prompt();await deferred.userChoice;deferred=null;installBtn.hidden=true});
   const style=document.createElement('style');
   style.textContent=`
-  .dof-float{position:fixed;z-index:9998;bottom:18px;border:0;border-radius:999px;padding:13px 17px;background:#102f3a;color:#fff;font:700 13px Arial,sans-serif;box-shadow:0 4px 18px #0003;cursor:pointer}
+  .dof-skip-link{position:fixed;z-index:10001;top:8px;left:8px;transform:translateY(-160%);background:#fff;color:#102f3a;padding:12px 16px;border:3px solid #102f3a;border-radius:6px;font-weight:700}.dof-skip-link:focus{transform:translateY(0)}\n    .dof-float{position:fixed;z-index:9998;bottom:18px;border:0;border-radius:999px;padding:13px 17px;background:#102f3a;color:#fff;font:700 13px Arial,sans-serif;box-shadow:0 4px 18px #0003;cursor:pointer}
   .dof-chat-launch{right:18px}.dof-access-launch{left:18px;background:#477b64}
   .dof-float:focus-visible,.dof-panel button:focus-visible,.dof-panel a:focus-visible,.dof-panel input:focus-visible{outline:3px solid #e0a800;outline-offset:3px}
   .dof-panel{position:fixed;z-index:9999;bottom:76px;width:min(370px,calc(100vw - 28px));max-height:min(70vh,620px);overflow:auto;background:#fff;color:#102f3a;border:2px solid #102f3a;border-radius:14px;box-shadow:0 8px 32px #0004;padding:16px;font:14px/1.5 Arial,sans-serif}
@@ -44,6 +44,47 @@ const installBtn=document.querySelector('[data-install]');
   [['dark','Dark mode / Modo oscuro'],['contrast','High contrast / Alto contraste'],['spacing','More spacing / Mayor espaciado']].forEach(([k,t])=>{const lab=make('label',{},options);const cb=make('input',{type:'checkbox'},lab);cb.checked=state[k];make('span',{text:t},lab);cb.addEventListener('change',()=>{state[k]=cb.checked;apply()})});
   const lang=make('label',{},controls);make('span',{text:'Panel and chat language / Idioma del panel y chat: '},lang);const select=make('select',{},lang);[['en','English'],['es','Español']].forEach(([v,t])=>make('option',{value:v,text:t},select));select.value=state.language;select.addEventListener('change',()=>{state.language=select.value;apply();renderWelcome()});
   const reset=make('button',{class:'dof-control',type:'button',text:'Reset preferences / Restablecer preferencias'},controls);reset.addEventListener('click',()=>{Object.assign(state,{size:'normal',dark:false,contrast:false,spacing:false,language:'en'});select.value='en';controls.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);apply()});
+  // Blind and low-vision support: browser text-to-speech controls and a skip link.
+  const skip=make('a',{class:'dof-skip-link',href:'#main',text:state.language==='es'?'Saltar al contenido principal':'Skip to main content'},document.body);
+  const mainTarget=document.querySelector('main, [role="main"], article');
+  if(mainTarget){if(!mainTarget.id)mainTarget.id='main';skip.href='#'+mainTarget.id;if(!mainTarget.hasAttribute('tabindex'))mainTarget.setAttribute('tabindex','-1')}
+  const speechSet=make('fieldset',{},controls);
+  make('legend',{text:'Blind and low-vision access / Acceso para personas ciegas y con baja visión'},speechSet);
+  const speechNote=make('p',{text:'Read the main page content aloud using your browser voice. / Escucha en voz alta el contenido principal con la voz del navegador.'},speechSet);
+  const speechRow=make('div',{class:'dof-row'},speechSet);
+  const speak=make('button',{class:'dof-control',type:'button',text:'Read page / Leer página'},speechRow);
+  const pause=make('button',{class:'dof-control',type:'button',text:'Pause / Pausar'},speechRow);
+  const resume=make('button',{class:'dof-control',type:'button',text:'Resume / Continuar'},speechRow);
+  const stop=make('button',{class:'dof-control',type:'button',text:'Stop / Detener'},speechRow);
+  const speechStatus=make('p',{role:'status','aria-live':'polite',text:''},speechSet);
+  const speechSupported=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
+  if(!speechSupported){speak.disabled=true;pause.disabled=true;resume.disabled=true;stop.disabled=true;speechStatus.textContent='Text-to-speech is not available in this browser. Use a screen reader such as NVDA or VoiceOver. / La lectura en voz alta no está disponible en este navegador. Usa un lector de pantalla como NVDA o VoiceOver.'}
+  let speechParts=[],speechIndex=0;
+  function speakNext(){
+    if(!speechSupported||speechIndex>=speechParts.length){speechStatus.textContent=state.language==='es'?'Lectura finalizada.':'Reading finished.';return}
+    const part=new SpeechSynthesisUtterance(speechParts[speechIndex++]);
+    const lang=(document.documentElement.lang||state.language||'en').toLowerCase();
+    part.lang=lang.startsWith('es')?'es-ES':'en-CA';
+    part.onend=()=>speakNext();
+    part.onerror=()=>{speechStatus.textContent=state.language==='es'?'No se pudo continuar la lectura.':'Could not continue reading.'};
+    window.speechSynthesis.speak(part);
+  }
+  speak.addEventListener('click',()=>{
+    if(!speechSupported)return;
+    window.speechSynthesis.cancel();speechIndex=0;
+    const area=document.querySelector('main, [role="main"], article')||document.body;
+    const copy=area.cloneNode(true);
+    copy.querySelectorAll('script,style,nav,footer,header,button,input,select,textarea,[aria-hidden="true"],.dof-panel,.dof-float').forEach(n=>n.remove());
+    const raw=(copy.innerText||copy.textContent||'').replace(/\s+/g,' ').trim();
+    speechParts=raw.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[];
+    speechParts=speechParts.map(x=>x.trim()).filter(Boolean);
+    if(!speechParts.length){speechStatus.textContent=state.language==='es'?'No se encontró texto para leer.':'No readable page text was found.';return}
+    speechStatus.textContent=state.language==='es'?'Iniciando lectura.':'Starting reading.';
+    speakNext();
+  });
+  pause.addEventListener('click',()=>{if(speechSupported&&window.speechSynthesis.speaking)window.speechSynthesis.pause()});
+  resume.addEventListener('click',()=>{if(speechSupported&&window.speechSynthesis.paused)window.speechSynthesis.resume()});
+  stop.addEventListener('click',()=>{if(speechSupported)window.speechSynthesis.cancel();speechParts=[];speechIndex=0;speechStatus.textContent=state.language==='es'?'Lectura detenida.':'Reading stopped.'});
   accessBtn.addEventListener('click',()=>{const open=access.hidden;access.hidden=!open;accessBtn.setAttribute('aria-expanded',String(open));if(open)accessClose.focus()});accessClose.addEventListener('click',()=>{access.hidden=true;accessBtn.setAttribute('aria-expanded','false');accessBtn.focus()});
   const chatBtn=make('button',{class:'dof-float dof-chat-launch',type:'button','aria-expanded':'false','aria-controls':'dof-chat-panel',text:'Ask DOF / Pregunta a DOF'},document.body);
   const chat=make('section',{class:'dof-panel dof-chat-panel',id:'dof-chat-panel',hidden:'','aria-label':'DOF help chat'},document.body);
