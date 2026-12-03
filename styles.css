@@ -31,3 +31,5 @@
 .subscribe-status{display:inline-block;margin:28px auto 18px;padding:14px 20px;border:1px solid #9eb9a7;color:#d7e5d7;font-size:9px;font-weight:700;letter-spacing:1.7px}
 .subscribe-section .subscribe-note{font-size:10px;color:#a9bfba}
 @media(max-width:700px){.newsletter-section{grid-template-columns:1fr;padding:65px 7vw;gap:55px}.newsletter-cover{max-width:340px}.newsletter-copy h2,.archive-heading h2,.subscribe-section h2{font-size:51px}.archive-section{padding:75px 7vw}.archive-heading{display:block}.archive-heading>p{margin-top:20px}.archive-card{grid-template-columns:55px 1fr;gap:15px}.archive-number{font-size:38px}.archive-status{grid-column:2}.subscribe-section{padding:80px 7vw}}
+
+.install-link{border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 12px;font:600 10px var(--sans);cursor:pointer;white-space:nowrap}.install-link:hover{background:#e7ece3}@media(max-width:700px){.install-link{font-size:12px;padding:10px 0;border:0}}
