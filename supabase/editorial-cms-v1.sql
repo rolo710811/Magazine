@@ -84,6 +84,8 @@ with check (
   and char_length(email) between 5 and 254
   and char_length(pitch_title) between 5 and 180
   and char_length(summary) between 30 and 3000
+  and status = 'pending'
+  and (user_id is null or user_id = auth.uid())
 );
 drop policy if exists "Editors can review editorial pitches" on public.editorial_submissions;
 create policy "Editors can review editorial pitches"
