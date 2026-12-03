@@ -151,7 +151,7 @@
         description: document.getElementById("work-description").value.trim() || null,
         category: document.getElementById("work-category").value,
         image_path: imagePath,
-        visibility: document.getElementById("work-visibility").value
+        visibility: "public"
       });
       if (insertError) {
         await client.storage.from("artist-works").remove([imagePath]);
