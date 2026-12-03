@@ -1,5 +1,6 @@
 (function(){
-  const installBtn=document.querySelector('[data-install]');
+  function init(){
+const installBtn=document.querySelector('[data-install]');
   let deferred=null;
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(installBtn)installBtn.hidden=false});
   if(installBtn)installBtn.addEventListener('click',async()=>{if(!deferred){alert('To install DOF, use your browser menu and choose “Install app” or “Add to Home Screen”.');return}deferred.prompt();await deferred.userChoice;deferred=null;installBtn.hidden=true});
@@ -81,4 +82,8 @@
   renderWelcome();form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(q){answer(q);input.value='';input.focus()}});
   chatBtn.addEventListener('click',()=>{const open=chat.hidden;chat.hidden=!open;chatBtn.setAttribute('aria-expanded',String(open));if(open){input.focus()}else chatBtn.focus()});chatClose.addEventListener('click',()=>{chat.hidden=true;chatBtn.setAttribute('aria-expanded','false');chatBtn.focus()});
   if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
 })();
