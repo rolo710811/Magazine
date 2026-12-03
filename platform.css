@@ -30,3 +30,22 @@
 .artist-no-works{font-size:11px;color:#647879;padding:14px;background:#f3f6f1;margin-top:18px}
 .artist-directory-empty{padding:28px;background:#fff;border:1px solid var(--line);font-size:13px;color:#647879}
 @media(max-width:700px){.artist-work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.artist-profile-head{gap:14px}.artist-avatar{width:64px;height:64px;flex-basis:64px}}
+
+/* DOF Market catalogue */
+.market-toolbar{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px;margin:28px 0}
+.market-toolbar input,.market-toolbar select{width:100%;min-width:0;padding:14px;border:1px solid #b9c8c1;background:#fff;color:var(--ink);font:12px var(--sans)}
+.market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.market-product{background:#fff;border:1px solid var(--line);min-width:0;display:flex;flex-direction:column}
+.market-product>img,.market-image-placeholder{width:100%;aspect-ratio:4/3;object-fit:cover;background:#e5ece4}
+.market-image-placeholder{display:grid;place-items:center;color:var(--green);font:500 22px var(--serif);letter-spacing:2px}
+.market-product-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.market-product-body h3{font:500 24px var(--serif);margin:12px 0 8px}
+.market-product-body>p{font-size:12px;line-height:1.75;color:#647879}
+.market-details{font-size:10px!important}
+.market-product-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:15px;margin-top:auto}
+.market-product-bottom strong{font:600 18px var(--sans)}
+.market-status{font-size:9px;color:var(--green);font-weight:700}
+.market-note{font-size:9px!important;color:#8a6b42!important}
+.market-empty{grid-column:1/-1;background:#fff;border:1px solid var(--line);padding:28px;color:#647879;font-size:12px;line-height:1.8}
+@media(max-width:800px){.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-toolbar{grid-template-columns:1fr 1fr}.market-toolbar input{grid-column:1/-1}}
+@media(max-width:560px){.market-grid,.market-toolbar{grid-template-columns:1fr}.market-toolbar input{grid-column:auto}}
