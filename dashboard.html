@@ -47,31 +47,55 @@
             <label>Location<input id="profile-location" name="location" type="text" maxlength="120" placeholder="City, region, country"></label>
             <label>Website or portfolio URL<input id="profile-website" name="website" type="url" maxlength="500" placeholder="https://"></label>
             <label>Profile image URL<input id="profile-image" name="profile_image" type="url" maxlength="1000" placeholder="https://"></label>
-            <p class="p-note">For this first version, profile images are linked by URL. Secure image uploads and portfolio galleries will be added after storage permissions are configured.</p>
+            <p class="p-note">For this first version, profile images are linked by URL. Artwork uploads are managed separately in My Gallery.</p>
             <button class="p-button" id="save-profile" type="submit">Save profile</button>
           </form>
           <p id="dashboard-status" class="auth-status" role="status" aria-live="polite"></p>
         </section>
         <aside class="dashboard-side">
           <section class="dashboard-panel">
-            <span class="p-kicker">02 / MEMBERSHIP</span>
+            <span class="p-kicker">03 / MEMBERSHIP</span>
             <h2 id="membership-title">Free artist profile</h2>
             <p class="p-intro">Your free account is active. VIP membership will add expanded promotional and portfolio features when subscriptions are launched.</p>
             <a class="p-button" href="vip.html">View membership options</a>
           </section>
           <section class="dashboard-panel">
-            <span class="p-kicker">03 / YOUR NEXT STEPS</span>
+            <span class="p-kicker">04 / YOUR NEXT STEPS</span>
             <h2>Build your presence</h2>
             <ul class="p-list"><li>Complete your artist biography</li><li>Add your website or portfolio link</li><li>Prepare images you have the right to publish</li><li>Review the DOF Market guidelines</li></ul>
             <a class="p-link" href="market.html">Explore DOF Market ↗</a>
           </section>
           <section class="dashboard-panel dashboard-coming">
             <span class="p-kicker">COMING NEXT</span>
-            <h2>Portfolio & galleries</h2>
-            <p class="p-intro">Image uploads, gallery organization, artwork listings and sales management are not active yet. They will be enabled after secure file storage and marketplace rules are in place.</p>
+            <h2>Market listings & sales</h2>
+            <p class="p-intro">Your portfolio gallery is now available. Artwork listings, payments and sales management will be added in a later stage.</p>
           </section>
         </aside>
       </div>
+            <section class="dashboard-panel gallery-panel" id="my-gallery">
+        <span class="p-kicker">02 / PORTFOLIO</span>
+        <h2>My Gallery</h2>
+        <p class="p-intro">Share selected photographs and artworks with the DOF community. Only upload images you own or are authorized to publish.</p>
+        <form id="work-form" class="auth-form gallery-form">
+          <label>Artwork title<input id="work-title" name="title" type="text" maxlength="140" required placeholder="Title of your photograph or artwork"></label>
+          <label>Category
+            <select id="work-category" name="category">
+              <option value="Photography">Photography</option>
+              <option value="Fine Art">Fine Art</option>
+              <option value="Digital Art">Digital Art</option>
+              <option value="Illustration">Illustration</option>
+              <option value="Mixed Media">Mixed Media</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label>Description<textarea id="work-description" name="description" rows="3" maxlength="1200" placeholder="A few words about this work (optional)."></textarea></label>
+          <label>Image file<input id="work-file" name="image" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+          <p class="p-note">JPG, PNG or WebP · Maximum 10 MB per image.</p>
+          <button class="p-button" id="upload-work" type="submit">Upload artwork</button>
+        </form>
+        <p id="gallery-status" class="auth-status" role="status" aria-live="polite"></p>
+        <div id="gallery-grid" class="gallery-grid" aria-live="polite"><p class="p-note">Loading your gallery…</p></div>
+      </section>
     </section>
   </main>
   <footer class="p-footer"><a href="index.html">DOF MAGAZINE</a><span>DEPTH OF FIELD · NIAGARA REGION</span><a href="artists.html">ARTIST DIRECTORY</a></footer>
