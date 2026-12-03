@@ -20,10 +20,7 @@
     return;
   }
 
-  const client = window.supabase.createClient(
-    window.DOF_SUPABASE_URL,
-    window.DOF_SUPABASE_PUBLISHABLE_KEY
-  );
+  const client = window.supabase.createClient(window.DOF_SUPABASE_URL, window.DOF_SUPABASE_PUBLISHABLE_KEY);
 
   function setMode(nextMode) {
     mode = nextMode;
@@ -38,22 +35,14 @@
   }
 
   async function ensureArtistProfile(user) {
-    const { data: existing, error: lookupError } = await client
-      .from("artist_profiles")
-      .select("id")
-      .eq("user_id", user.id)
-      .maybeSingle();
-
+    const { data: existing, error: lookupError } = await client.from("artist_profiles")
+      .select("id").eq("user_id", user.id).maybeSingle();
     if (lookupError) throw lookupError;
     if (existing) return;
-
     const artistName = (user.user_metadata && user.user_metadata.artist_name) ||
       (user.email ? user.email.split("@")[0] : "DOF Artist");
-
-    const { error: insertError } = await client
-      .from("artist_profiles")
+    const { error: insertError } = await client.from("artist_profiles")
       .insert({ user_id: user.id, artist_name: artistName });
-
     if (insertError) throw insertError;
   }
 
@@ -61,34 +50,30 @@
     event.preventDefault();
     submitButton.disabled = true;
     message("Please wait…", "pending");
-
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
-
     try {
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
       if (mode === "signup") {
         const artistName = nameInput.value.trim();
         const { data, error } = await client.auth.signUp({
-          email,
-          password,
+          email, password,
           options: {
             data: { artist_name: artistName },
-            emailRedirectTo: window.location.origin + window.location.pathname
+            emailRedirectTo: window.location.origin + window.location.pathname.replace(/[^/]*$/, "auth.html")
           }
         });
         if (error) throw error;
-
         if (data.session && data.user) {
           await ensureArtistProfile(data.user);
-          message("Your DOF artist account is ready. Your artist workspace is the next stage of the platform.", "success");
+          window.location.assign("dashboard.html");
         } else {
-          message("Account request received. Check your email and confirm your address to activate your DOF account.", "success");
+          message("Account request received. Check your email and confirm your address. You will then be able to access your artist dashboard.", "success");
         }
       } else {
         const { data, error } = await client.auth.signInWithPassword({ email, password });
         if (error) throw error;
         if (data.user) await ensureArtistProfile(data.user);
-        message("You are signed in. Your artist workspace is coming in the next development stage.", "success");
+        window.location.assign("dashboard.html");
       }
     } catch (error) {
       message(error.message || "Something went wrong. Please try again.", "error");
@@ -102,14 +87,12 @@
   });
 
   client.auth.getSession().then(async function ({ data, error }) {
-    if (error) {
-      message("We could not verify your session. Please sign in again.", "error");
-      return;
-    }
+    if (error) return;
     if (data.session && data.session.user) {
       try {
         await ensureArtistProfile(data.session.user);
-        message("Your email is confirmed and your DOF artist profile is connected.", "success");
+        message("Your email is confirmed. Opening your artist dashboard…", "success");
+        window.setTimeout(function () { window.location.replace("dashboard.html"); }, 700);
       } catch (profileError) {
         message("Your account is confirmed, but the artist profile could not be created: " + profileError.message, "error");
       }
