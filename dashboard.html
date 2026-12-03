@@ -96,6 +96,44 @@
         <p id="gallery-status" class="auth-status" role="status" aria-live="polite"></p>
         <div id="gallery-grid" class="gallery-grid" aria-live="polite"><p class="p-note">Loading your gallery…</p></div>
       </section>
+      <section class="dashboard-panel market-seller-panel" id="my-market">
+        <span class="p-kicker">05 / DOF MARKET · VIP SELLERS</span>
+        <h2>My Market</h2>
+        <p class="p-intro">Create and manage your listings in the DOF Market. Only DOF VIP artists can publish products for sale.</p>
+        <div id="market-vip-locked" class="market-vip-locked" hidden>
+          <h3>Market selling is a DOF VIP benefit</h3>
+          <p>Your free artist profile and public gallery remain available. Upgrade to DOF VIP to create product listings in the Market.</p>
+          <a class="p-button" href="vip.html">Explore DOF VIP membership</a>
+        </div>
+        <div id="market-seller-tools" hidden>
+          <form id="market-product-form" class="auth-form market-seller-form">
+            <label>Product title<input id="market-product-title" type="text" minlength="3" maxlength="140" required placeholder="Name your photograph or artwork"></label>
+            <label>Product description<textarea id="market-product-description" rows="4" minlength="10" maxlength="5000" required placeholder="Describe the work, its story and what the buyer will receive."></textarea></label>
+            <div class="market-form-row">
+              <label>Product type<select id="market-product-type" required><option value="physical">Physical work</option><option value="digital">Digital work</option></select></label>
+              <label>Category<select id="market-product-category" required><option>Photography</option><option>Fine Art</option><option>Digital Art</option><option>Prints</option><option>Books</option><option>Illustration</option><option>Other</option></select></label>
+              <label>Price (CAD)<input id="market-product-price" type="number" min="0.01" max="99999999" step="0.01" required placeholder="0.00"></label>
+            </div>
+            <label class="gallery-file-label">Product image<input id="market-product-image" type="file" accept="image/jpeg,image/png,image/webp"><span class="gallery-file-help">JPG, PNG or WebP · Maximum 10 MB. A product image is recommended.</span></label>
+            <div id="market-physical-fields" class="market-type-fields">
+              <h3>Physical product details</h3>
+              <div class="market-form-row"><label>Dimensions<input id="market-product-dimensions" type="text" maxlength="180" placeholder="e.g. 30 × 40 cm"></label><label>Edition details<input id="market-product-edition" type="text" maxlength="500" placeholder="e.g. Limited edition of 25"></label></div>
+              <label>Delivery information<input id="market-product-delivery" type="text" maxlength="500" placeholder="Packaging, pickup or shipping information"></label>
+            </div>
+            <div id="market-digital-fields" class="market-type-fields" hidden>
+              <h3>Digital product details</h3>
+              <label>Digital format<input id="market-product-format" type="text" maxlength="180" placeholder="e.g. High-resolution JPG, TIFF or PDF"></label>
+              <label>Licence terms<textarea id="market-product-licence" rows="2" maxlength="1000" placeholder="Explain permitted personal or commercial use."></textarea></label>
+            </div>
+            <label>Listing status<select id="market-product-status"><option value="draft">Save as draft</option><option value="published">Publish in DOF Market</option></select></label>
+            <p class="p-note">You are responsible for having the rights to sell and publish the work. Checkout and payment processing are not active yet; listings are displayed as available from the artist.</p>
+            <button class="p-button" id="save-market-product" type="submit">Save product listing</button>
+          </form>
+          <p id="market-seller-status" class="auth-status" role="status" aria-live="polite"></p>
+          <div class="market-seller-list-heading"><h3>Your product listings</h3><p class="p-note">Manage publication status or remove a listing.</p></div>
+          <div id="market-seller-list" class="market-seller-list" aria-live="polite"><p class="p-note">Loading your listings…</p></div>
+        </div>
+      </section>
     </section>
   </main>
   <footer class="p-footer"><a href="index.html">DOF MAGAZINE</a><span>DEPTH OF FIELD · NIAGARA REGION</span><a href="artists.html">ARTIST DIRECTORY</a></footer>
