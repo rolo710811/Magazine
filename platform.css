@@ -84,3 +84,57 @@
 .topic-empty-note{padding:24px;background:#fff;border:1px solid var(--line);color:#687a7c;font-size:12px;line-height:1.8}
 .topic-page .journal-grid{margin-top:25px}
 @media(max-width:800px){.p-nav{order:3;width:100%;overflow:visible;flex-wrap:wrap;gap:15px;padding:10px 0}.p-submenu{position:absolute;left:0;top:calc(100% + 6px);max-height:60vh;min-width:min(280px,85vw)}.p-header{position:relative;z-index:30}.p-actions{margin-left:auto}}
+
+
+/* DOF breadcrumb navigation */
+.dof-breadcrumb{position:relative;z-index:5;padding:13px 6vw;background:#e9eee7;border-bottom:1px solid rgba(16,47,58,.12)}
+.dof-breadcrumb ol{display:flex;align-items:center;flex-wrap:wrap;gap:0;list-style:none;padding:0;margin:0 auto;max-width:1500px}
+.dof-breadcrumb li{display:inline-flex;align-items:center;color:#667a78;font-size:10px;line-height:1.5;letter-spacing:.25px}
+.dof-breadcrumb li+li:before{content:"/";display:inline-block;margin:0 11px;color:#91a49a}
+.dof-breadcrumb a{color:#315e58;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}
+.dof-breadcrumb a:hover,.dof-breadcrumb a:focus{text-decoration-color:currentColor}
+.dof-breadcrumb [aria-current="page"]{font-weight:700;color:#102f3a}
+.dof-breadcrumb a:focus-visible{outline:2px solid #477b64;outline-offset:4px}
+
+/* Learn hub editorial redesign */
+.learn-page{background:#f5f6f0}
+.learn-hero{display:grid;grid-template-columns:1.03fr .97fr;min-height:620px;background:#102f3a;color:#fff}
+.learn-hero-copy{padding:75px 7vw 55px 9vw;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.learn-overline{font-size:9px;letter-spacing:2px;color:#b7cbbd;margin:34px 0 12px;font-weight:700}
+.learn-hero h1{font:500 clamp(48px,6.5vw,78px)/1.02 var(--serif);letter-spacing:-2.5px;margin:0 0 24px}
+.learn-hero h1 em{color:#b6cbb5}
+.learn-lede{max-width:520px;color:#d3dfd9;font-size:13px;line-height:1.95}
+.learn-hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:25px}
+.learn-hero-actions .p-button span{margin-left:13px}
+.learn-text-link{font-size:11px;font-weight:700;color:#d8e4db}
+.learn-hero-note{width:100%;display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff36;margin-top:65px;padding-top:16px;color:#a9c0b6;font-size:8px;letter-spacing:1.4px}
+.learn-hero-image{position:relative;min-height:500px;overflow:hidden}
+.learn-hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,32,39,.48),transparent 48%)}
+.learn-hero-image img{width:100%;height:100%;min-height:620px;object-fit:cover;filter:saturate(.78)}
+.learn-image-caption{position:absolute;z-index:1;left:28px;bottom:26px;color:white;font-size:8px;letter-spacing:1.8px}
+.learn-intro{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:end;padding:90px 9vw 55px}
+.learn-intro h2,.learn-contribute h2{font:500 clamp(36px,4.5vw,56px)/1.08 var(--serif);letter-spacing:-1.5px;margin:17px 0 0}
+.learn-intro h2 em,.learn-contribute h2 em{color:var(--green)}
+.learn-intro>p,.learn-contribute p{font-size:13px;line-height:1.95;color:#637779;max-width:600px;margin:0 0 5px}
+.learn-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;padding:25px 9vw 95px}
+.learn-path-card{display:grid;grid-template-columns:1fr 1fr;min-width:0;background:#fff;border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+.learn-path-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(16,47,58,.08)}
+.learn-path-feature{grid-column:1/-1;grid-template-columns:1.15fr .85fr}
+.learn-path-image{position:relative;min-height:250px;overflow:hidden;background:#dfe7df}
+.learn-path-image img{width:100%;height:100%;min-height:250px;object-fit:cover;transition:transform .5s}
+.learn-path-card:hover .learn-path-image img{transform:scale(1.035)}
+.learn-path-image>span{position:absolute;left:16px;top:16px;padding:9px 11px;background:#f3f4ed;color:#315e58;font-size:8px;letter-spacing:1.3px;font-weight:700}
+.learn-path-copy{padding:27px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.learn-path-copy h3{font:500 clamp(22px,2.5vw,30px)/1.15 var(--serif);margin:13px 0}
+.learn-path-copy>p{font-size:11px;line-height:1.85;color:#687b7c;margin:0 0 20px}
+.learn-card-link{font-size:10px;font-weight:700;color:#315e58;margin-top:auto}
+.learn-card-link b{font-size:15px;margin-left:13px;color:var(--green)}
+.learn-quote-band{padding:70px 9vw;background:#e4ebe2;text-align:center}
+.learn-quote-band p{font:italic 500 clamp(22px,3vw,34px)/1.45 var(--serif);max-width:850px;margin:0 auto 18px;color:#244b4b}
+.learn-quote-band span{font-size:8px;letter-spacing:1.7px;color:#527365;font-weight:700}
+.learn-contribute{display:flex;justify-content:space-between;align-items:center;gap:40px;padding:85px 9vw;background:#fff}
+.learn-contribute>div{max-width:670px}
+.learn-contribute p{margin-top:22px}
+.learn-contribute>.p-button{white-space:nowrap;flex-shrink:0}
+@media(max-width:900px){.learn-hero{grid-template-columns:1fr}.learn-hero-copy{padding:65px 8vw 45px}.learn-hero-image{min-height:360px}.learn-hero-image img{min-height:360px;max-height:480px}.learn-intro{padding:70px 8vw 35px}.learn-paths{padding:20px 8vw 75px;gap:18px}.learn-path-card,.learn-path-feature{grid-template-columns:1fr}.learn-path-image,.learn-path-image img{min-height:230px}.learn-path-copy{min-height:210px}}
+@media(max-width:600px){.dof-breadcrumb{padding:11px 6vw}.dof-breadcrumb li{font-size:9px}.dof-breadcrumb li+li:before{margin:0 8px}.learn-hero-copy{padding:55px 7vw 35px}.learn-hero h1{font-size:54px}.learn-hero-note{font-size:7px;margin-top:45px}.learn-hero-image{min-height:300px}.learn-hero-image img{min-height:300px}.learn-intro{grid-template-columns:1fr;gap:22px;padding:60px 7vw 30px}.learn-intro h2,.learn-contribute h2{font-size:40px}.learn-paths{grid-template-columns:1fr;padding:18px 7vw 65px}.learn-path-card,.learn-path-feature{grid-template-columns:1fr}.learn-path-image,.learn-path-image img{min-height:230px}.learn-path-copy{padding:23px;min-height:190px}.learn-quote-band{padding:55px 7vw}.learn-contribute{display:block;padding:65px 7vw}.learn-contribute>.p-button{margin-top:25px}}
