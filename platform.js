@@ -75,7 +75,7 @@ const installBtn=document.querySelector('[data-install]');
     const area=document.querySelector('main, [role="main"], article')||document.body;
     const copy=area.cloneNode(true);
     copy.querySelectorAll('script,style,nav,footer,header,button,input,select,textarea,[aria-hidden="true"],.dof-panel,.dof-float').forEach(n=>n.remove());
-    const raw=(copy.innerText||copy.textContent||'').replace(/\\s+/g,' ').trim();
+    const raw=(copy.innerText||copy.textContent||'').replace(/\s+/g,' ').trim();
     speechParts=raw.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[];
     speechParts=speechParts.map(x=>x.trim()).filter(Boolean);
     if(!speechParts.length){speechStatus.textContent=state.language==='es'?'No se encontró texto para leer.':'No readable page text was found.';return}
