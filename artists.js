@@ -68,7 +68,7 @@
         return '<article class="artist-profile-card"><div class="artist-profile-head">' + avatar +
           '<div class="artist-profile-meta"><span class="p-kicker">' + (profile.membership_type === "vip" ? "DOF VIP ARTIST" : "DOF COMMUNITY ARTIST") + '</span><h3>' + escapeHTML(artistName) + '</h3>' +
           (profile.location ? '<p class="artist-location">' + escapeHTML(profile.location) + '</p>' : '') +
-          (website ? '<div class="artist-profile-links"><a href="' + escapeHTML(website) + '" target="_blank" rel="noopener noreferrer">ARTIST WEBSITE ↗</a></div>' : '') +
+          (website ? '<div class="artist-profile-links"><a href="' + escapeHTML(website) + '" target="_blank" rel="noopener noreferrer">ARTIST WEBSITE ↗</a></div>' : '') + '<div class="artist-profile-links"><a href="artist-store.html?id=' + encodeURIComponent(profile.user_id) + '">VIEW ARTIST STUDIO ↗</a></div>' +
           '</div></div>' + (profile.bio ? '<p class="artist-bio">' + escapeHTML(profile.bio) + '</p>' : '') + workMarkup + '</article>';
       }).join("");
       status.textContent = activeProfiles.length + (activeProfiles.length === 1 ? " artist in the DOF community" : " artists in the DOF community");
