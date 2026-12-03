@@ -26,3 +26,15 @@ Published with GitHub Pages from the `main` branch, root folder.
 
 ## Editorial note
 Photography shown in this first layout is illustrative stock imagery. Replace it with properly credited work from participating photographers before publishing editorial features. No real photographer profiles or interviews are invented.
+
+
+## Platform expansion — foundation
+The public magazine is being expanded into a creator community platform:
+- Artists directory and public portfolio profiles.
+- Free artist profiles and paid DOF VIP membership.
+- DOF Market for physical and digital works.
+- The DOF Journal for articles, tutorials and interviews.
+- A private member area, messaging and marketplace workflows (backend integration required).
+- Installable Progressive Web App (PWA) foundation.
+
+The initial platform pages are a design preview. Registration, authentication, private chat, uploads, subscriptions and payments are not active until a secure backend and payment provider are configured. Artist copyright remains with the creator; marketplace permissions and transaction terms must be agreed before sales launch.
