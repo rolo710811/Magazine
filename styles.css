@@ -47,19 +47,26 @@
 @media(max-width:900px){.site-header{height:auto;min-height:76px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}.primary-nav{order:3;width:100%;justify-content:flex-start;flex-wrap:wrap;gap:16px}.nav-submenu{top:calc(100% + 6px);left:0;max-height:60vh;min-width:min(280px,85vw)}}
 
 
-/* DOF sponsor opportunity */
-.sponsor-opportunity{padding:34px 8vw 46px;background:var(--paper);display:flex;justify-content:flex-end}
-.sponsor-opportunity-inner{width:min(100%,760px);display:flex;align-items:center;justify-content:space-between;gap:36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:27px 0 29px}
-.sponsor-copy{max-width:520px}
+/* DOF sponsor opportunity and future image carousel */
+.sponsor-opportunity{width:100%;padding:48px 8vw 54px;background:var(--paper);display:block}
+.sponsor-opportunity-inner{width:100%;max-width:none;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,1.05fr);align-items:center;gap:clamp(28px,5vw,72px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0}
+.sponsor-copy{max-width:640px;text-align:center;margin:0 auto}
 .sponsor-kicker{font-size:8px;letter-spacing:1.8px;font-weight:700;color:var(--green)}
-.sponsor-copy h2{font:500 clamp(27px,3.2vw,39px)/1.08 var(--serif);letter-spacing:-1px;margin:11px 0}
+.sponsor-copy h2{font:500 clamp(30px,3.4vw,46px)/1.08 var(--serif);letter-spacing:-1px;margin:13px 0}
 .sponsor-copy h2 em{color:var(--green);font-weight:500}
-.sponsor-copy p{font-size:11px;line-height:1.8;color:#657779;margin:0;max-width:510px}
-.sponsor-link{flex:0 0 auto;display:inline-flex;gap:18px;align-items:center;padding:14px 16px;background:var(--ink);color:#fff;font-size:10px;font-weight:700;white-space:nowrap}
+.sponsor-copy p{font-size:12px;line-height:1.85;color:#657779;margin:0 auto;max-width:540px}
+.sponsor-link{margin:22px auto 0;display:inline-flex;gap:18px;align-items:center;padding:15px 19px;background:var(--ink);color:#fff;font-size:10px;font-weight:700;white-space:nowrap}
 .sponsor-link span{color:var(--sage);font-size:15px}
 .sponsor-link:hover{background:var(--green)}
+.sponsor-carousel{width:100%;min-width:0;position:relative}
+.sponsor-carousel-placeholder{width:100%;min-height:260px;aspect-ratio:16/7;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:30px;background:linear-gradient(135deg,#e8e7dc 0%,#d5e0d8 52%,#c3d2d0 100%);border:1px solid var(--line);color:var(--ink)}
+.sponsor-placeholder-label{font:700 8px var(--sans);letter-spacing:2px;color:var(--green)}
+.sponsor-placeholder-title{font:500 clamp(24px,3vw,38px)/1.1 var(--serif)}
+.sponsor-placeholder-note{font:10px var(--sans);letter-spacing:.5px;color:#53696a}
 .dof-secondary-footer{background:#102f3a;color:#d6e1dc;padding:19px 8vw;display:flex;justify-content:center;gap:clamp(15px,3vw,34px);flex-wrap:wrap;border-top:1px solid #ffffff20}
 .dof-secondary-footer a{font:700 9px var(--sans);letter-spacing:1px;color:#d6e1dc;text-transform:uppercase}
 .dof-secondary-footer a:hover{color:#b7d0b8}
 .dof-legal-line{padding:16px 8vw;background:#081e25;color:#aebfba;text-align:center;font:9px/1.7 var(--sans);letter-spacing:.45px}
 @media(max-width:700px){.sponsor-opportunity{padding:24px 7vw 34px}.sponsor-opportunity-inner{display:block}.sponsor-link{margin-top:18px}.dof-secondary-footer{padding:18px 6vw;gap:14px 20px}.dof-legal-line{padding:14px 6vw}}
+@media(max-width:900px){.sponsor-opportunity{padding:34px 6vw 40px}.sponsor-opportunity-inner{grid-template-columns:1fr;gap:26px}.sponsor-copy{max-width:680px}.sponsor-carousel-placeholder{min-height:210px}}
+@media(max-width:700px){.sponsor-opportunity{padding:25px 6vw 32px}.sponsor-opportunity-inner{padding:26px 0}.sponsor-copy h2{font-size:32px}.sponsor-copy p{font-size:11px}.sponsor-link{margin-top:18px}.sponsor-carousel-placeholder{min-height:175px;aspect-ratio:4/3;padding:20px}.sponsor-placeholder-title{font-size:27px}.dof-secondary-footer{padding:18px 6vw;gap:14px 20px}.dof-legal-line{padding:14px 6vw}}
