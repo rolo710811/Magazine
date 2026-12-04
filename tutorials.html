@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#102f3a">
   <meta name="description" content="Build your photography practice with practical DOF tutorials on camera settings, light, composition, editing and visual storytelling.">
-  <title>Tutorials & Tech Tips | Learn Photography | DOF Magazine</title>
+  <title>Tutorials & Tech Tips | DOF Magazine</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="images/dof-icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,90 +16,95 @@
   <script src="supabase-config.js"></script>
   <script src="platform.js" defer></script>
   <script src="topic-page.js" defer></script>
+  <style>
+    .tutorial-page{--tu-paper:#f3f4ef;--tu-ink:#193238;--tu-muted:#687b7a;background:var(--tu-paper);color:var(--tu-ink)}
+    .tutorial-page .tu-wrap{max-width:1440px;margin:0 auto}
+    .tu-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:20px 0 8px;font-size:10px;font-weight:600;color:var(--tu-muted)}
+    .tu-breadcrumb a:hover{color:#718b7d;text-decoration:underline;text-underline-offset:3px}
+    .tu-breadcrumb [aria-current]{color:var(--tu-ink)}
+    .tu-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:clamp(35px,7vw,100px);align-items:center;padding:55px 0 82px}
+    .tu-eyebrow,.tu-label{font-size:9px;letter-spacing:.18em;font-weight:700;color:#71877d}
+    .tu-hero h1{font:500 clamp(3.7rem,8vw,7.5rem)/.94 'Playfair Display',Georgia,serif;letter-spacing:-.06em;margin:22px 0 25px}
+    .tu-hero h1 em{color:#789080;font-weight:500}
+    .tu-lead{max-width:620px;font-size:14px;line-height:1.95;color:#53676a}
+    .tu-meta{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:32px;padding-top:18px;border-top:1px solid #d7e0db;color:#758782;font-size:8px;letter-spacing:.14em;font-weight:700}
+    .tu-visual{position:relative;min-height:490px;background:#dce5df;overflow:hidden}
+    .tu-visual img{display:block;width:100%;height:100%;min-height:490px;object-fit:cover;filter:saturate(.78)}
+    .tu-visual-caption{position:absolute;left:20px;right:20px;bottom:18px;color:#fff;font-size:8px;letter-spacing:.15em;text-shadow:0 1px 8px #000}
+    .tu-intro,.tu-library-head{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:end}
+    .tu-intro{padding:65px 0 38px;border-top:1px solid #d7e0db}
+    .tu-intro h2,.tu-library-head h2,.tu-note h2{font:500 clamp(2.2rem,4.5vw,3.8rem)/1.06 'Playfair Display',Georgia,serif;letter-spacing:-.04em;margin:13px 0 0}
+    .tu-intro h2 em,.tu-library-head h2 em,.tu-note h2 em{color:#718b7d;font-weight:500}
+    .tu-intro>p,.tu-library-head>p{font-size:12px;line-height:1.95;color:var(--tu-muted);max-width:570px;margin:0 0 5px}
+    .tu-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:22px 0 82px}
+    .tu-path{background:#fff;border:1px solid #e2e9e3;display:flex;flex-direction:column;min-width:0}
+    .tu-path-image{height:210px;position:relative;overflow:hidden;background:#dce5df}
+    .tu-path-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+    .tu-path:hover .tu-path-image img{transform:scale(1.04)}
+    .tu-path-image span{position:absolute;left:18px;bottom:16px;color:#fff;font-size:8px;letter-spacing:.15em;font-weight:700;text-shadow:0 1px 8px #000}
+    .tu-path-copy{padding:24px;display:flex;flex-direction:column;flex:1}
+    .tu-path-copy h3{font:500 25px/1.15 'Playfair Display',Georgia,serif;margin:13px 0 10px}
+    .tu-path-copy p{font-size:10px;line-height:1.85;color:#6c7b7b;margin:0 0 22px}
+    .tu-path-copy>a{margin-top:auto;color:#71877d;font-size:8px;font-weight:700;letter-spacing:.14em;text-decoration:none}
+    .tu-path-copy>a:hover{text-decoration:underline;text-underline-offset:4px}
+    .tu-note{display:grid;grid-template-columns:.9fr 1.1fr;gap:8vw;align-items:center;background:#17363b;color:#fff;padding:clamp(36px,6vw,80px) clamp(28px,8vw,110px);margin:0 0 82px}
+    .tu-note h2 em{color:#b6cbb5}
+    .tu-note>div:last-child p{font-size:12px;line-height:1.95;color:#d1ded8;margin:0 0 14px}
+    .tu-note>div:last-child p:last-child{margin-bottom:0}
+    .tu-library{padding:0 0 86px}
+    .tu-library-head{border-bottom:1px solid #d7e0db;padding-bottom:28px}
+    .tu-library .p-note{margin:25px 0 14px}
+    .tu-library .journal-grid{margin-top:24px}
+    .tu-library .topic-empty-note{padding:28px;background:#fff;border:1px solid #e2e9e3;color:#687a7c;font-size:12px;line-height:1.8}
+    .tu-quote{padding:45px 20px;text-align:center;border-top:1px solid #d7e0db;border-bottom:1px solid #d7e0db;margin-bottom:70px}
+    .tu-quote blockquote{font:italic 500 clamp(1.8rem,4vw,3.2rem)/1.2 'Playfair Display',Georgia,serif;margin:0 auto 14px;max-width:900px}
+    .tu-quote span{font-size:8px;letter-spacing:.16em;font-weight:700;color:#71877d}
+    .tu-cta{display:flex;justify-content:space-between;align-items:center;gap:30px;background:#e5ece4;padding:clamp(30px,5vw,58px);margin:0 0 65px}
+    .tu-cta h2{font:500 clamp(1.9rem,3.5vw,2.9rem)/1.12 'Playfair Display',Georgia,serif;margin:0 0 10px}
+    .tu-cta p{font-size:12px;line-height:1.8;color:#5e7373;max-width:610px;margin:0}
+    .tu-cta .p-button{white-space:nowrap;flex-shrink:0}
+    @media(max-width:850px){.tu-hero{grid-template-columns:1fr;gap:35px;padding-top:38px}.tu-visual,.tu-visual img{min-height:380px}.tu-paths{grid-template-columns:1fr 1fr}.tu-intro,.tu-library-head,.tu-note{grid-template-columns:1fr;gap:22px}}
+    @media(max-width:560px){.tutorial-page .tu-wrap{padding-left:20px;padding-right:20px}.tu-hero h1{font-size:clamp(3.3rem,17vw,5.2rem)}.tu-visual,.tu-visual img{min-height:310px}.tu-paths{grid-template-columns:1fr;padding-bottom:58px}.tu-path-image{height:190px}.tu-note{padding:34px 24px;margin-bottom:58px}.tu-cta{align-items:flex-start;flex-direction:column;margin-bottom:45px}.tu-cta .p-button{white-space:normal}.tu-intro{padding-top:45px}.tu-quote{margin-bottom:50px}}
+    @media(prefers-reduced-motion:reduce){.tu-path-image img{transition:none}.tu-path:hover .tu-path-image img{transform:none}}
+  </style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="p-header">
-  <a class="p-brand" href="index.html" aria-label="DOF Magazine home">DOF<span>.</span></a>
-  <nav class="p-nav" aria-label="Main navigation">
-    <a href="index.html">Home</a>
-    <details class="p-nav-group"><summary>Explore</summary><div class="p-submenu">
-      <a href="magazine.html">Magazine overview</a><a href="photo-stories.html">Photo Stories & Galleries</a><a href="interviews.html">Photographer Interviews</a><a href="tutorials.html" aria-current="page">Tutorials & Tech Tips</a><a href="behind-the-image.html">Stories Behind the Images</a><a href="reviews.html">Equipment & Software Reviews</a><a href="photo-essays.html">Reports & Photo Essays</a><a href="opinion.html">Opinion & Debate</a>
-    </div></details>
-    <a href="learn.html">Learn</a>
-    <details class="p-nav-group"><summary>Community</summary><div class="p-submenu">
-      <a href="community.html">Community hub</a><a href="artists.html">Artists</a><a href="resources.html">Resources & Events</a><a href="vip.html">Artist VIP</a>
-    </div></details>
-    <a href="market.html">Market</a>
-  </nav>
-  <div class="p-actions"><button class="p-button secondary p-install" data-install>Install app</button><a class="p-button" href="auth.html">Join DOF</a></div>
-</header>
-
-<nav class="dof-breadcrumb" aria-label="Breadcrumb">
-  <ol>
-    <li><a href="index.html">Home</a></li>
-    <li><a href="learn.html">Learn</a></li>
-    <li aria-current="page">Tutorials & Tech Tips</li>
-  </ol>
-</nav>
-
-<main id="main" class="p-main tutorials-page editorial-hub topic-page" data-topic="Tutorials and Tech Tips">
-  <section class="tutorials-hero">
-    <div class="tutorials-hero-copy">
-      <span class="p-kicker">DOF / LEARN BY DOING</span>
-      <span class="tutorials-overline">PRACTICE · EXPERIMENT · GROW</span>
-      <h1>Make every<br><em>frame count.</em></h1>
-      <p>Good photography is part knowledge, part curiosity and plenty of practice. Build your confidence with clear, practical guidance for the choices you make behind the camera and beyond it.</p>
-      <div class="tutorials-hero-actions">
-        <a class="p-button tutorials-button-light" href="#tutorial-library">Explore tutorials <span aria-hidden="true">↘</span></a>
-        <a class="tutorials-back-link" href="learn.html">← Back to Learn</a>
-      </div>
-      <div class="tutorials-hero-note"><span>FOR EVERY LEVEL</span><span>DOF LEARNING SPACE / 01</span></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="p-header">
+    <a class="p-brand" href="index.html" aria-label="DOF Magazine home">DOF<span>.</span></a>
+    <nav class="p-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <details class="p-nav-group"><summary>Explore</summary><div class="p-submenu">
+        <a href="magazine.html">Magazine overview</a><a href="photo-stories.html">Photo Stories & Galleries</a><a href="interviews.html">Photographer Interviews</a><a href="tutorials.html" aria-current="page">Tutorials & Tech Tips</a><a href="behind-the-image.html">Stories Behind the Images</a><a href="reviews.html">Equipment & Software Reviews</a><a href="photo-essays.html">Reports & Photo Essays</a><a href="opinion.html">Opinion & Debate</a>
+      </div></details>
+      <a href="learn.html">Learn</a>
+      <details class="p-nav-group"><summary>Community</summary><div class="p-submenu"><a href="community.html">Community hub</a><a href="artists.html">Artists</a><a href="resources.html">Resources & Events</a><a href="vip.html">Artist VIP</a></div></details>
+      <a href="market.html">Market</a>
+    </nav>
+    <div class="p-actions"><button class="p-button secondary p-install" data-install>Install app</button><a class="p-button" href="auth.html">Join DOF</a></div>
+  </header>
+  <main id="main" class="p-main tutorial-page" data-topic="Tutorials and Tech Tips">
+    <div class="tu-wrap">
+      <nav class="tu-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="learn.html">Learn</a><span aria-hidden="true">/</span><span aria-current="page">Tutorials & Tech Tips</span></nav>
+      <section class="tu-hero">
+        <div><span class="tu-eyebrow">DOF LEARNING SPACE · PRACTICE BY DOING</span><h1>Make every<br><em>frame count.</em></h1><p class="tu-lead">Photography grows through curiosity, experimentation and practice. Explore clear, practical guidance for the decisions you make behind the camera and throughout your creative process.</p><div class="tu-meta"><span>FOR EVERY LEVEL</span><span>TECHNIQUE & CREATIVITY</span><span>LEARN AT YOUR PACE</span></div></div>
+        <figure class="tu-visual"><img src="https://images.unsplash.com/photo-1502982720700-bfff97f2ecac?auto=format&fit=crop&w=1400&q=85" alt="Photographer composing an image with a camera outdoors"><figcaption class="tu-visual-caption">LEARN THE TECHNIQUE. FIND YOUR POINT OF VIEW.</figcaption></figure>
+      </section>
+      <section class="tu-intro"><div><span class="tu-label">BUILD YOUR PRACTICE</span><h2>Understand the settings.<br><em>Shape the story.</em></h2></div><p>Start with the fundamentals, then follow your curiosity. These learning paths bring together the essential skills behind thoughtful image-making, from technical foundations to a personal visual language.</p></section>
+      <section class="tu-paths" aria-label="Photography learning paths">
+        <article class="tu-path"><div class="tu-path-image"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1100&q=85" alt="Camera body and lens"><span>01 / CAMERA CONFIDENCE</span></div><div class="tu-path-copy"><span class="tu-label">THE FOUNDATIONS</span><h3>Camera & exposure</h3><p>Get comfortable with aperture, shutter speed, ISO, focus and exposure modes. Learn how each setting changes the photograph.</p><a href="#tutorial-library">EXPLORE THE LIBRARY ↗</a></div></article>
+        <article class="tu-path"><div class="tu-path-image"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1100&q=85" alt="Warm natural light across a landscape"><span>02 / SEE THE LIGHT</span></div><div class="tu-path-copy"><span class="tu-label">THE VISUAL LANGUAGE</span><h3>Light & composition</h3><p>Work with natural and artificial light, perspective, framing, colour, contrast and visual balance.</p><a href="#tutorial-library">EXPLORE THE LIBRARY ↗</a></div></article>
+        <article class="tu-path"><div class="tu-path-image"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1100&q=85" alt="Creative computer workstation"><span>03 / THE DIGITAL DARKROOM</span></div><div class="tu-path-copy"><span class="tu-label">AFTER THE SHOT</span><h3>Editing & workflow</h3><p>Explore file organisation, image selection, colour, post-production and preparing work for print or screen.</p><a href="reviews.html">TOOLS & SOFTWARE REVIEWS ↗</a></div></article>
+        <article class="tu-path"><div class="tu-path-image"><img src="https://images.unsplash.com/photo-1455390582262-044cdead802a?auto=format&fit=crop&w=1100&q=85" alt="Notebook and creative planning materials"><span>04 / THINK IN SEQUENCES</span></div><div class="tu-path-copy"><span class="tu-label">STORY & INTENTION</span><h3>Visual storytelling</h3><p>Develop a clear idea, build a sequence and use images to communicate meaning, emotion and context.</p><a href="photo-essays.html">EXPLORE PHOTO ESSAYS ↗</a></div></article>
+        <article class="tu-path"><div class="tu-path-image"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1100&q=85" alt="Expressive portrait photograph"><span>05 / CONNECT WITH PEOPLE</span></div><div class="tu-path-copy"><span class="tu-label">WORKING WITH SUBJECTS</span><h3>Portraits & direction</h3><p>Build rapport, guide a subject with care and make portraits that feel considered, honest and personal.</p><a href="interviews.html">MEET THE PHOTOGRAPHERS ↗</a></div></article>
+        <article class="tu-path"><div class="tu-path-image"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1100&q=85" alt="Wide open natural landscape"><span>06 / KEEP EXPLORING</span></div><div class="tu-path-copy"><span class="tu-label">FIELD PRACTICE</span><h3>Creative projects</h3><p>Use prompts and self-directed assignments to experiment, develop consistency and discover new approaches.</p><a href="community.html#submissions">SHARE YOUR WORK ↗</a></div></article>
+      </section>
+      <section class="tu-note"><div><span class="tu-label">THE DOF APPROACH</span><h2>Learn the tools.<br><em>Trust your eye.</em></h2></div><div><p>Technical knowledge gives photographers more choices. It should support creative intention, not replace it.</p><p>Our tutorials aim to make complex ideas approachable, encourage hands-on practice and leave room for different styles, equipment and ways of seeing.</p></div></section>
+      <section class="tu-library" id="tutorial-library"><div class="tu-library-head"><div><span class="tu-label">THE DOF TUTORIAL LIBRARY</span><h2>Learn something<br><em>new today.</em></h2></div><p>Browse practical lessons, technical explainers and creative ideas from the DOF editorial team and contributing photographers. New tutorials will appear here as they are reviewed and published.</p></div><p id="topic-status" class="p-note" role="status" aria-live="polite">Loading tutorials…</p><div id="topic-grid" class="journal-grid" aria-live="polite"></div><div class="topic-empty-note" id="topic-empty-note" hidden>Our tutorial library is ready for its first published lesson. Check back soon for practical guides and creative inspiration.</div></section>
+      <section class="tu-quote"><blockquote>“You don't take a photograph, you make it.”</blockquote><span>ANSEL ADAMS</span></section>
+      <section class="tu-cta"><div><h2>Every photographer has something to teach.</h2><p>Have a technique, workflow or creative process worth sharing? DOF welcomes tutorial proposals from photographers, educators and curious image-makers.</p></div><a class="p-button" href="community.html#submissions">Propose a tutorial ↗</a></section>
     </div>
-    <div class="tutorials-hero-image">
-      <img src="https://images.unsplash.com/photo-1502982720700-bfff97f2ecac?auto=format&fit=crop&w=1400&q=85" alt="Photographer composing an image with a camera outdoors">
-      <span>LEARN THE TECHNIQUE. FIND YOUR POINT OF VIEW.</span>
-    </div>
-  </section>
-
-  <section class="tutorials-intro">
-    <div><span class="p-kicker">01 / BUILD YOUR PRACTICE</span><h2>Understand the settings.<br><em>Shape the story.</em></h2></div>
-    <p>Start with the fundamentals, then follow your curiosity. These learning paths bring together the essential skills behind thoughtful image-making. New lessons and practical guides will be added to the library as DOF publishes them.</p>
-  </section>
-
-  <section class="tutorials-paths" aria-label="Photography learning paths">
-    <a class="tutorial-path tutorial-path-feature" href="#tutorial-library">
-      <div class="tutorial-path-image"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1100&q=85" alt="Camera body and lens"><span>01 / CAMERA CONFIDENCE</span></div>
-      <div class="tutorial-path-copy"><span class="p-kicker">THE FOUNDATIONS</span><h3>Camera & exposure</h3><p>Get comfortable with aperture, shutter speed, ISO, focus and exposure modes. Learn how each setting changes the photograph.</p><span>EXPLORE THE LIBRARY ↗</span></div>
-    </a>
-    <a class="tutorial-path" href="#tutorial-library">
-      <div class="tutorial-path-image"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85" alt="Soft golden light over a landscape"><span>02 / SEE THE LIGHT</span></div>
-      <div class="tutorial-path-copy"><span class="p-kicker">THE VISUAL LANGUAGE</span><h3>Light & composition</h3><p>Work with natural and artificial light, perspective, framing, colour, contrast and visual balance.</p><span>EXPLORE THE LIBRARY ↗</span></div>
-    </a>
-    <a class="tutorial-path" href="reviews.html">
-      <div class="tutorial-path-image"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85" alt="Computer workstation for creative editing"><span>03 / THE DIGITAL DARKROOM</span></div>
-      <div class="tutorial-path-copy"><span class="p-kicker">AFTER THE SHOT</span><h3>Editing & workflow</h3><p>Explore file organisation, image selection, colour, post-production and preparing work for print or screen.</p><span>TOOLS & SOFTWARE REVIEWS ↗</span></div>
-    </a>
-  </section>
-
-  <section class="tutorials-library" id="tutorial-library">
-    <div class="tutorials-library-heading">
-      <div><span class="p-kicker">02 / THE DOF TUTORIAL LIBRARY</span><h2>Learn something<br><em>new today.</em></h2></div>
-      <p>Practical lessons, technical explainers and creative ideas from the DOF editorial team and contributing photographers.</p>
-    </div>
-    <p id="topic-status" class="p-note" role="status" aria-live="polite">Loading tutorials…</p>
-    <div id="topic-grid" class="journal-grid" aria-live="polite"></div>
-    <div class="topic-empty-note" id="topic-empty-note" hidden>Our tutorial library is ready for its first published lesson. Check back soon for practical guides and creative inspiration.</div>
-  </section>
-
-  <section class="tutorials-quote"><p>“You don't take a photograph, you make it.”</p><span>— ANSEL ADAMS</span></section>
-
-  <section class="tutorials-contribute">
-    <div><span class="p-kicker">03 / SHARE WHAT YOU KNOW</span><h2>Every photographer<br><em>has something to teach.</em></h2><p>Have a technique, workflow or creative process worth sharing? DOF welcomes tutorial proposals from photographers, educators and curious image-makers.</p></div>
-    <a class="p-button" href="community.html#submissions">Propose a tutorial <span aria-hidden="true">↗</span></a>
-  </section>
-</main>
-
-<footer class="p-footer"><a href="index.html">DOF MAGAZINE</a><span>DEPTH OF FIELD · NIAGARA REGION</span><a href="community.html">COMMUNITY</a></footer>
+  </main>
+  <footer class="p-footer"><a href="index.html">DOF MAGAZINE</a><span>DEPTH OF FIELD · NIAGARA REGION</span><a href="community.html">COMMUNITY</a></footer>
 </body>
 </html>
