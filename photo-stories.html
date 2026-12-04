@@ -1,2 +1,99 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102f3a"><meta name="description" content="A closer look at the photographs, visual series and creative approaches shaping how we see the world."><title>Image Galleries | DOF Magazine</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="images/dof-icon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="platform.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="platform.js" defer></script><script src="topic-page.js" defer></script></head><body><a class="skip-link" href="#main">Skip to content</a><header class="p-header"><a class="p-brand" href="index.html">DOF<span>.</span></a><nav class="p-nav" aria-label="Main navigation"><a href="index.html">Home</a><details class="p-nav-group"><summary>Explore</summary><div class="p-submenu"><a href="magazine.html">Magazine overview</a><a href="photo-stories.html">Photo Stories & Galleries</a><a href="interviews.html">Photographer Interviews</a><a href="tutorials.html">Tutorials & Tech Tips</a><a href="behind-the-image.html">Stories Behind the Images</a><a href="reviews.html">Equipment & Software Reviews</a><a href="photo-essays.html">Reports & Photo Essays</a><a href="opinion.html">Opinion & Debate</a></div></details><a href="learn.html">Learn</a><details class="p-nav-group"><summary>Community</summary><div class="p-submenu"><a href="community.html">Community hub</a><a href="artists.html">Artists</a><a href="resources.html">Resources & Events</a><a href="vip.html">Artist VIP</a></div></details><a href="market.html">Market</a></nav><div class="p-actions"><button class="p-button secondary p-install" data-install>Install app</button><a class="p-button" href="auth.html">Join DOF</a></div></header><main id="main" class="p-main editorial-hub topic-page" data-topic="Image Galleries"><section class="p-hero"><span class="p-kicker">DOF / IMAGE GALLERIES</span><h1>Photo<br>Stories & Galleries</h1><p>A closer look at the photographs, visual series and creative approaches shaping how we see the world.</p><span class="topic-subtitle">Explore landscape, portrait, architecture, fashion, nature, street and still-life photography.</span></section><section class="p-wrap"><div class="hub-intro"><div><span class="p-kicker">EXPLORE THE TOPIC</span><h2 class="p-heading">Ideas, images<br><em>and perspectives.</em></h2></div><p class="p-intro">Explore landscape, portrait, architecture, fashion, nature, street and still-life photography. New editorial features will appear here as they are reviewed and published by DOF.</p></div><p id="topic-status" class="p-note" role="status" aria-live="polite">Loading stories…</p><div id="topic-grid" class="journal-grid" aria-live="polite"></div><div class="topic-empty-note" id="topic-empty-note" hidden>There are no published stories in this section yet. Check back as DOF develops its editorial collection.</div></section><section class="p-band"><div><h2>Have a story for this section?</h2><p>DOF welcomes pitches from photographers, writers, educators and visual storytellers.</p></div><a class="p-button" href="community.html#submissions">Submit an idea ↗</a></section></main><footer class="p-footer"><a href="index.html">DOF MAGAZINE</a><span>DEPTH OF FIELD · NIAGARA REGION</span><a href="community.html">COMMUNITY</a></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102f3a">
+  <meta name="description" content="Discover photo stories and visual galleries exploring the people, places, details and ideas that shape how we see the world.">
+  <title>Photo Stories & Galleries | DOF Magazine</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="images/dof-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="platform.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="platform.js" defer></script>
+  <script src="topic-page.js" defer></script>
+  <style>
+    .stories-page{--st-paper:#f3f4ef;--st-ink:#193238;--st-muted:#687b7a;background:var(--st-paper);color:var(--st-ink)}
+    .stories-page .p-wrap{max-width:1440px;margin:0 auto}
+    .st-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:20px 0 8px;font-size:10px;font-weight:600;letter-spacing:.04em;color:var(--st-muted)}
+    .st-breadcrumb a:hover{color:#718b7d;text-decoration:underline;text-underline-offset:3px}
+    .st-breadcrumb [aria-current]{color:var(--st-ink)}
+    .st-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:clamp(35px,7vw,100px);align-items:center;padding:55px 0 82px}
+    .st-eyebrow,.st-label{font-size:9px;letter-spacing:.18em;font-weight:700;color:#71877d}
+    .st-hero h1{font:500 clamp(3.7rem,8vw,7.5rem)/.94 'Playfair Display',Georgia,serif;letter-spacing:-.06em;margin:22px 0 25px}
+    .st-hero h1 em{color:#789080;font-weight:500}
+    .st-lead{max-width:620px;font-size:14px;line-height:1.95;color:#53676a}
+    .st-meta{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:32px;padding-top:18px;border-top:1px solid #d7e0db;color:#758782;font-size:8px;letter-spacing:.14em;font-weight:700}
+    .st-visual{position:relative;min-height:490px;background:#dce5df;overflow:hidden}
+    .st-visual img{display:block;width:100%;height:100%;min-height:490px;object-fit:cover;filter:saturate(.78)}
+    .st-visual-caption{position:absolute;left:20px;right:20px;bottom:18px;color:#fff;font-size:8px;letter-spacing:.15em;text-shadow:0 1px 8px #000}
+    .st-intro{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:end;padding:65px 0 38px;border-top:1px solid #d7e0db}
+    .st-intro h2,.st-library-head h2{font:500 clamp(2.2rem,4.5vw,3.8rem)/1.06 'Playfair Display',Georgia,serif;letter-spacing:-.04em;margin:13px 0 0}
+    .st-intro h2 em,.st-library-head h2 em{color:#718b7d;font-weight:500}
+    .st-intro>p,.st-library-head>p{font-size:12px;line-height:1.95;color:var(--st-muted);max-width:570px;margin:0 0 5px}
+    .st-collections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:22px 0 82px}
+    .st-collection{min-height:205px;background:#fff;border:1px solid #e2e9e3;padding:24px 22px;display:flex;flex-direction:column}
+    .st-collection .number{font-size:8px;letter-spacing:.15em;font-weight:700;color:#81978b}
+    .st-collection h3{font:500 25px/1.15 'Playfair Display',Georgia,serif;margin:27px 0 10px}
+    .st-collection p{font-size:10px;line-height:1.8;color:#6c7b7b;margin:0;max-width:340px}
+    .st-note{display:grid;grid-template-columns:.9fr 1.1fr;gap:8vw;align-items:center;background:#17363b;color:#fff;padding:clamp(36px,6vw,80px) clamp(28px,8vw,110px);margin:0 0 82px}
+    .st-note h2{font:500 clamp(2.2rem,4vw,3.5rem)/1.08 'Playfair Display',Georgia,serif;margin:14px 0 0}
+    .st-note h2 em{color:#b6cbb5;font-weight:500}
+    .st-note>div:last-child p{font-size:12px;line-height:1.95;color:#d1ded8;margin:0 0 14px}
+    .st-note>div:last-child p:last-child{margin-bottom:0}
+    .st-library{padding:0 0 86px}
+    .st-library-head{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:end;border-bottom:1px solid #d7e0db;padding-bottom:28px}
+    .st-library .p-note{margin:25px 0 14px}
+    .st-library .journal-grid{margin-top:24px}
+    .st-library .topic-empty-note{padding:28px;background:#fff;border:1px solid #e2e9e3;color:#687a7c;font-size:12px;line-height:1.8}
+    .st-cta{display:flex;justify-content:space-between;align-items:center;gap:30px;background:#e5ece4;padding:clamp(30px,5vw,58px);margin:0 0 65px}
+    .st-cta h2{font:500 clamp(1.9rem,3.5vw,2.9rem)/1.12 'Playfair Display',Georgia,serif;margin:0 0 10px}
+    .st-cta p{font-size:12px;line-height:1.8;color:#5e7373;max-width:610px;margin:0}
+    .st-cta .p-button{white-space:nowrap;flex-shrink:0}
+    @media(max-width:850px){.st-hero{grid-template-columns:1fr;gap:35px;padding-top:38px}.st-visual,.st-visual img{min-height:380px}.st-collections{grid-template-columns:repeat(2,minmax(0,1fr))}.st-intro,.st-library-head,.st-note{grid-template-columns:1fr;gap:22px}}
+    @media(max-width:560px){.stories-page .p-wrap{padding-left:20px;padding-right:20px}.st-hero h1{font-size:clamp(3.3rem,17vw,5.2rem)}.st-visual,.st-visual img{min-height:310px}.st-collections{grid-template-columns:1fr;padding-bottom:58px}.st-collection{min-height:170px}.st-note{padding:34px 24px;margin-bottom:58px}.st-cta{align-items:flex-start;flex-direction:column;margin-bottom:45px}.st-cta .p-button{white-space:normal}.st-intro{padding-top:45px}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="p-header">
+    <a class="p-brand" href="index.html">DOF<span>.</span></a>
+    <nav class="p-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <details class="p-nav-group"><summary>Explore</summary><div class="p-submenu">
+        <a href="magazine.html">Magazine overview</a><a href="photo-stories.html" aria-current="page">Photo Stories & Galleries</a><a href="interviews.html">Photographer Interviews</a><a href="tutorials.html">Tutorials & Tech Tips</a><a href="behind-the-image.html">Stories Behind the Images</a><a href="reviews.html">Equipment & Software Reviews</a><a href="photo-essays.html">Reports & Photo Essays</a><a href="opinion.html">Opinion & Debate</a>
+      </div></details>
+      <a href="learn.html">Learn</a>
+      <details class="p-nav-group"><summary>Community</summary><div class="p-submenu"><a href="community.html">Community hub</a><a href="artists.html">Artists</a><a href="resources.html">Resources & Events</a><a href="vip.html">Artist VIP</a></div></details>
+      <a href="market.html">Market</a>
+    </nav>
+    <div class="p-actions"><button class="p-button secondary p-install" data-install>Install app</button><a class="p-button" href="auth.html">Join DOF</a></div>
+  </header>
+  <main id="main" class="p-main stories-page" data-topic="Image Galleries">
+    <div class="p-wrap">
+      <nav class="st-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="magazine.html">Explore</a><span aria-hidden="true">/</span><span aria-current="page">Photo Stories & Galleries</span></nav>
+      <section class="st-hero">
+        <div><span class="st-eyebrow">DOF MAGAZINE · STORIES TOLD IN IMAGES</span><h1>See the world<br><em>in frames.</em></h1><p class="st-lead">Some stories unfold in a single photograph. Others need a sequence, a collection or a closer look. Explore visual narratives that invite you to pause, notice and discover a different point of view.</p><div class="st-meta"><span>VISUAL NARRATIVES</span><span>PHOTOGRAPHIC SERIES</span><span>NEW PERSPECTIVES</span></div></div>
+        <figure class="st-visual"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85" alt="Expansive mountain landscape reflected in a calm lake"><figcaption class="st-visual-caption">A MOMENT CAN OPEN A WHOLE WORLD</figcaption></figure>
+      </section>
+      <section class="st-intro"><div><span class="st-label">EXPLORE THE COLLECTION</span><h2>Different subjects.<br><em>Connected by vision.</em></h2></div><p>Discover photography across genres and approaches: from the intimacy of portraiture to the scale of landscapes, from the rhythm of city life to the quiet details often missed at first glance.</p></section>
+      <section class="st-collections" aria-label="Photography collections">
+        <article class="st-collection"><span class="number">01 / PEOPLE</span><h3>Portraits & identity</h3><p>Personal stories, character, relationships and the many ways we represent ourselves and others.</p></article>
+        <article class="st-collection"><span class="number">02 / PLACE</span><h3>Landscape & travel</h3><p>Environments, journeys and the changing relationship between people and the places they inhabit.</p></article>
+        <article class="st-collection"><span class="number">03 / EVERYDAY LIFE</span><h3>Street & documentary</h3><p>Observations of daily life, public spaces, social change and moments that might otherwise pass unseen.</p></article>
+        <article class="st-collection"><span class="number">04 / FORM & SPACE</span><h3>Architecture & design</h3><p>Structures, patterns, materials and the visual ideas that shape the built environment.</p></article>
+        <article class="st-collection"><span class="number">05 / THE NATURAL WORLD</span><h3>Nature & wildlife</h3><p>Living systems, wildlife and the beauty, fragility and complexity of the natural world.</p></article>
+        <article class="st-collection"><span class="number">06 / CREATIVE VISION</span><h3>Fine art & still life</h3><p>Personal projects, experimentation, objects and images created through imagination and intent.</p></article>
+      </section>
+      <section class="st-note"><div><span class="st-label">A DOF EDITORIAL PRINCIPLE</span><h2>Look carefully.<br><em>Let images speak.</em></h2></div><div><p>We believe a strong gallery is more than a collection of attractive pictures. The sequence, context and photographer’s intention all contribute to the experience.</p><p>Our selection aims to respect the work, give images room to breathe and help readers understand the stories and perspectives behind each series.</p></div></section>
+      <section class="st-library"><div class="st-library-head"><div><span class="st-label">THE PHOTO STORY ARCHIVE</span><h2>Explore the <em>visual stories.</em></h2></div><p>Browse published galleries and photographic series from the DOF community. New work will appear here as it is reviewed and published.</p></div><p id="topic-status" class="p-note" role="status" aria-live="polite">Loading stories…</p><div id="topic-grid" class="journal-grid" aria-live="polite"></div><div class="topic-empty-note" id="topic-empty-note" hidden>There are no published photo stories in this collection yet. Check back as DOF welcomes new visual narratives.</div></section>
+      <section class="st-cta"><div><h2>Have a visual story to share?</h2><p>DOF welcomes photographic series and gallery proposals from image-makers, visual storytellers and creative communities.</p></div><a class="p-button" href="community.html#submissions">Submit a photo story ↗</a></section>
+    </div>
+  </main>
+  <footer class="p-footer"><a href="index.html">DOF MAGAZINE</a><span>DEPTH OF FIELD · NIAGARA REGION</span><a href="community.html">COMMUNITY</a></footer>
+</body>
+</html>
