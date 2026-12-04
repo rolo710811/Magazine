@@ -1,2 +1,135 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102f3a"><meta name="description" content="Thoughtful editorial coverage of the equipment and software photographers use to bring their ideas to life."><title>Equipment and Software Reviews | DOF Magazine</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="images/dof-icon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="platform.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="platform.js" defer></script><script src="topic-page.js" defer></script></head><body><a class="skip-link" href="#main">Skip to content</a><header class="p-header"><a class="p-brand" href="index.html">DOF<span>.</span></a><nav class="p-nav" aria-label="Main navigation"><a href="index.html">Home</a><details class="p-nav-group"><summary>Explore</summary><div class="p-submenu"><a href="magazine.html">Magazine overview</a><a href="photo-stories.html">Photo Stories & Galleries</a><a href="interviews.html">Photographer Interviews</a><a href="tutorials.html">Tutorials & Tech Tips</a><a href="behind-the-image.html">Stories Behind the Images</a><a href="reviews.html">Equipment & Software Reviews</a><a href="photo-essays.html">Reports & Photo Essays</a><a href="opinion.html">Opinion & Debate</a></div></details><a href="learn.html">Learn</a><details class="p-nav-group"><summary>Community</summary><div class="p-submenu"><a href="community.html">Community hub</a><a href="artists.html">Artists</a><a href="resources.html">Resources & Events</a><a href="vip.html">Artist VIP</a></div></details><a href="market.html">Market</a></nav><div class="p-actions"><button class="p-button secondary p-install" data-install>Install app</button><a class="p-button" href="auth.html">Join DOF</a></div></header><main id="main" class="p-main editorial-hub topic-page" data-topic="Equipment and Software Reviews"><section class="p-hero"><span class="p-kicker">DOF / EQUIPMENT AND SOFTWARE REVIEWS</span><h1>Tools<br>of the Trade</h1><p>Thoughtful editorial coverage of the equipment and software photographers use to bring their ideas to life.</p><span class="topic-subtitle">Cameras, lenses, accessories, lighting, editing software and workflow tools.</span></section><section class="p-wrap"><div class="hub-intro"><div><span class="p-kicker">EXPLORE THE TOPIC</span><h2 class="p-heading">Ideas, images<br><em>and perspectives.</em></h2></div><p class="p-intro">Cameras, lenses, accessories, lighting, editing software and workflow tools. New editorial features will appear here as they are reviewed and published by DOF.</p></div><p id="topic-status" class="p-note" role="status" aria-live="polite">Loading stories…</p><div id="topic-grid" class="journal-grid" aria-live="polite"></div><div class="topic-empty-note" id="topic-empty-note" hidden>There are no published stories in this section yet. Check back as DOF develops its editorial collection.</div></section><section class="p-band"><div><h2>Have a story for this section?</h2><p>DOF welcomes pitches from photographers, writers, educators and visual storytellers.</p></div><a class="p-button" href="community.html#submissions">Submit an idea ↗</a></section></main><footer class="p-footer"><a href="index.html">DOF MAGAZINE</a><span>DEPTH OF FIELD · NIAGARA REGION</span><a href="community.html">COMMUNITY</a></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102f3a">
+  <meta name="description" content="Independent, thoughtful reviews of cameras, lenses, lighting, editing software and creative tools for photographers.">
+  <title>Equipment & Software Reviews | DOF Magazine</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="images/dof-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="platform.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="platform.js" defer></script>
+  <script src="topic-page.js" defer></script>
+  <style>
+    .reviews-page{--reviews-paper:#f5f6f1;--reviews-ink:#172f35;--reviews-muted:#647678;background:var(--reviews-paper);color:var(--reviews-ink)}
+    .reviews-page .p-wrap{max-width:1440px;margin:0 auto}
+    .reviews-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:20px 0 8px;font-size:10px;font-weight:600;letter-spacing:.04em;color:var(--reviews-muted)}
+    .reviews-breadcrumb a:hover{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+    .reviews-breadcrumb [aria-current]{color:var(--reviews-ink)}
+    .reviews-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);gap:clamp(35px,7vw,100px);align-items:center;padding:55px 0 78px}
+    .reviews-eyebrow,.reviews-label{font-size:9px;letter-spacing:.18em;font-weight:700;color:#668078}
+    .reviews-hero h1{font:500 clamp(3.6rem,7.7vw,7.4rem)/.96 'Playfair Display',Georgia,serif;letter-spacing:-.055em;margin:22px 0 24px}
+    .reviews-hero h1 em{color:#718b7d;font-weight:500}
+    .reviews-lead{max-width:610px;font-size:14px;line-height:1.95;color:#53676a}
+    .reviews-hero-note{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:32px;padding-top:18px;border-top:1px solid #d7e0db;color:#758782;font-size:8px;letter-spacing:.14em;font-weight:700}
+    .reviews-hero-visual{position:relative;min-height:440px;background:#dce5df;overflow:hidden}
+    .reviews-hero-visual img{display:block;width:100%;height:100%;min-height:440px;object-fit:cover;filter:saturate(.78)}
+    .reviews-image-caption{position:absolute;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;gap:12px;color:#fff;font-size:8px;letter-spacing:.15em;text-shadow:0 1px 8px #000}
+    .reviews-intro{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:end;padding:65px 0 35px;border-top:1px solid #d7e0db}
+    .reviews-intro h2,.reviews-library-head h2{font:500 clamp(2.2rem,4.5vw,3.7rem)/1.06 'Playfair Display',Georgia,serif;letter-spacing:-.04em;margin:13px 0 0}
+    .reviews-intro h2 em,.reviews-library-head h2 em{color:#668078;font-weight:500}
+    .reviews-intro>p,.reviews-library-head>p{font-size:12px;line-height:1.95;color:var(--reviews-muted);max-width:560px;margin:0 0 5px}
+    .reviews-categories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:22px 0 78px}
+    .reviews-category{min-width:0;min-height:185px;background:#fff;border:1px solid #e2e9e3;padding:22px 18px;display:flex;flex-direction:column}
+    .reviews-category .number{font-size:8px;letter-spacing:.15em;font-weight:700;color:#7e978b}
+    .reviews-category h3{font:500 21px/1.15 'Playfair Display',Georgia,serif;margin:25px 0 9px}
+    .reviews-category p{font-size:10px;line-height:1.75;color:#6c7b7b;margin:0}
+    .reviews-principles{display:grid;grid-template-columns:.9fr 1.1fr;gap:8vw;align-items:center;background:#17363b;color:#fff;padding:clamp(35px,6vw,78px) clamp(28px,8vw,110px);margin:0 0 80px}
+    .reviews-principles h2{font:500 clamp(2.2rem,4vw,3.4rem)/1.08 'Playfair Display',Georgia,serif;margin:14px 0 0}
+    .reviews-principles h2 em{color:#b6cbb5;font-weight:500}
+    .reviews-principles>div:last-child p{font-size:12px;line-height:1.9;color:#d1ded8;margin:0 0 14px}
+    .reviews-principles>div:last-child p:last-child{margin-bottom:0}
+    .reviews-library{padding:0 0 85px}
+    .reviews-library-head{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:end;border-bottom:1px solid #d7e0db;padding-bottom:28px}
+    .reviews-library .p-note{margin:25px 0 14px}
+    .reviews-library .journal-grid{margin-top:24px}
+    .reviews-library .topic-empty-note{padding:28px;background:#fff;border:1px solid #e2e9e3;color:#687a7c;font-size:12px;line-height:1.8}
+    .reviews-cta{display:flex;justify-content:space-between;align-items:center;gap:30px;background:#e5ece4;padding:clamp(30px,5vw,58px);margin:0 0 65px}
+    .reviews-cta h2{font:500 clamp(1.9rem,3.5vw,2.8rem)/1.12 'Playfair Display',Georgia,serif;margin:0 0 10px}
+    .reviews-cta p{font-size:12px;line-height:1.8;color:#5e7373;max-width:610px;margin:0}
+    .reviews-cta .p-button{white-space:nowrap;flex-shrink:0}
+    @media(max-width:1050px){.reviews-categories{grid-template-columns:repeat(3,minmax(0,1fr))}.reviews-category{min-height:165px}}
+    @media(max-width:760px){.reviews-page .p-wrap{padding-left:7vw;padding-right:7vw}.reviews-hero{grid-template-columns:1fr;gap:32px;padding:42px 0 55px}.reviews-hero h1{font-size:clamp(3.4rem,15vw,5.6rem)}.reviews-hero-visual,.reviews-hero-visual img{min-height:320px;max-height:430px}.reviews-intro,.reviews-library-head{grid-template-columns:1fr;gap:18px;padding-top:55px}.reviews-categories{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:60px}.reviews-category{min-height:160px}.reviews-principles{grid-template-columns:1fr;gap:24px;margin-bottom:60px}.reviews-cta{display:block}.reviews-cta .p-button{display:inline-flex;margin-top:22px}.reviews-breadcrumb{font-size:9px;gap:7px}}
+    @media(max-width:430px){.reviews-categories{grid-template-columns:1fr}.reviews-category{min-height:0}.reviews-category h3{margin-top:16px}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="p-header">
+    <a class="p-brand" href="index.html" aria-label="DOF Magazine home">DOF<span>.</span></a>
+    <nav class="p-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <details class="p-nav-group"><summary>Explore</summary><div class="p-submenu">
+        <a href="magazine.html">Magazine overview</a>
+        <a href="photo-stories.html">Photo Stories & Galleries</a>
+        <a href="interviews.html">Photographer Interviews</a>
+        <a href="tutorials.html">Tutorials & Tech Tips</a>
+        <a href="behind-the-image.html">Stories Behind the Images</a>
+        <a href="reviews.html" aria-current="page">Equipment & Software Reviews</a>
+        <a href="photo-essays.html">Reports & Photo Essays</a>
+        <a href="opinion.html">Opinion & Debate</a>
+      </div></details>
+      <a href="learn.html">Learn</a>
+      <details class="p-nav-group"><summary>Community</summary><div class="p-submenu">
+        <a href="community.html">Community hub</a><a href="artists.html">Artists</a><a href="resources.html">Resources & Events</a><a href="vip.html">Artist VIP</a>
+      </div></details>
+      <a href="market.html">Market</a>
+    </nav>
+    <div class="p-actions"><button class="p-button secondary p-install" data-install>Install app</button><a class="p-button" href="auth.html">Join DOF</a></div>
+  </header>
+  <main id="main" class="p-main editorial-hub topic-page reviews-page" data-topic="Equipment and Software Reviews">
+    <div class="p-wrap">
+      <nav class="reviews-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a><span aria-hidden="true">/</span><a href="magazine.html">Explore</a><span aria-hidden="true">/</span><span aria-current="page">Equipment & Software Reviews</span>
+      </nav>
+      <section class="reviews-hero">
+        <div>
+          <span class="reviews-eyebrow">DOF MAGAZINE · THE TOOLS BEHIND THE IMAGE</span>
+          <h1>Tools that<br><em>shape vision.</em></h1>
+          <p class="reviews-lead">Good photography is never just about the gear. It is about choosing the right tools, understanding what they can do, and knowing when your own creative vision matters most. Explore practical, thoughtful reviews for photographers at every stage.</p>
+          <div class="reviews-hero-note"><span>CAMERAS & LENSES</span><span>LIGHTING & ACCESSORIES</span><span>SOFTWARE & WORKFLOW</span></div>
+        </div>
+        <div class="reviews-hero-visual">
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1400&q=85" alt="A digital camera and lens, ready for a photography session">
+          <div class="reviews-image-caption"><span>THE CREATIVE TOOLKIT</span><span>DOF / FIELD NOTES</span></div>
+        </div>
+      </section>
+      <section class="reviews-intro">
+        <div><span class="reviews-label">EXPLORE THE TOOLKIT</span><h2>Make informed choices.<br><em>Keep your vision.</em></h2></div>
+        <p>From a first camera to a professional editing workflow, our reviews focus on real-world use, creative possibilities, limitations and value. We want to help readers understand whether a tool supports the way they photograph—not simply list specifications.</p>
+      </section>
+      <section class="reviews-categories" aria-label="Review categories">
+        <article class="reviews-category"><span class="number">01 / CAPTURE</span><h3>Cameras</h3><p>Camera systems, sensors, controls and everyday shooting experience.</p></article>
+        <article class="reviews-category"><span class="number">02 / OPTICS</span><h3>Lenses</h3><p>Focal lengths, image character, sharpness and practical versatility.</p></article>
+        <article class="reviews-category"><span class="number">03 / LIGHT</span><h3>Lighting & gear</h3><p>Flashes, continuous lights, tripods, bags and useful accessories.</p></article>
+        <article class="reviews-category"><span class="number">04 / POST-PRODUCTION</span><h3>Editing software</h3><p>Photo editing, colour, retouching, cataloguing and creative tools.</p></article>
+        <article class="reviews-category"><span class="number">05 / PROCESS</span><h3>Workflow</h3><p>Storage, backup, calibration and tools that make work smoother.</p></article>
+      </section>
+      <section class="reviews-principles">
+        <div><span class="reviews-eyebrow">THE DOF APPROACH</span><h2>Honest insight.<br><em>Useful perspective.</em></h2></div>
+        <div><p>Our goal is to make equipment easier to understand—not to tell every photographer what to buy. Reviews should explain who may benefit from a product, where it performs well, where it falls short, and what alternatives may be worth considering.</p><p>We aim for clear, independent editorial coverage. Any loaned products, sponsorships or other material relationships should be disclosed clearly in the relevant review.</p></div>
+      </section>
+      <section class="reviews-library" aria-labelledby="reviews-library-title">
+        <div class="reviews-library-head">
+          <div><span class="reviews-label">FROM THE DOF JOURNAL</span><h2 id="reviews-library-title">Latest reviews<br><em>& field notes.</em></h2></div>
+          <p>Explore published equipment and software stories from the DOF editorial community. New reviews will appear here as they are approved and published.</p>
+        </div>
+        <p id="topic-status" class="p-note" role="status" aria-live="polite">Loading reviews…</p>
+        <div id="topic-grid" class="journal-grid" aria-live="polite"></div>
+        <div class="topic-empty-note" id="topic-empty-note" hidden>Our first equipment or software review is in preparation. Check back soon for practical insights, honest experiences and new tools worth exploring.</div>
+      </section>
+      <section class="reviews-cta">
+        <div><h2>Have you tested a tool worth discussing?</h2><p>Share a review idea, a hands-on experience or a practical comparison. DOF welcomes thoughtful contributions from photographers, educators and creative professionals.</p></div>
+        <a class="p-button" href="community.html#submissions">Pitch a review ↗</a>
+      </section>
+    </div>
+  </main>
+  <footer class="p-footer"><a href="index.html">DOF MAGAZINE</a><span>DEPTH OF FIELD · NIAGARA REGION</span><a href="community.html">COMMUNITY</a></footer>
+</body>
+</html>
