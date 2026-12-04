@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DOF — Persistent Navigation Lab</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Arial,sans-serif;background:#102f3a}
+#site-frame{display:block;width:100%;height:100%;border:0;background:#f3f4ed}
+.lab-status{position:fixed;z-index:99999;top:12px;right:12px;width:min(290px,calc(100vw - 24px));padding:12px 15px;border:1px solid rgba(255,255,255,.25);border-radius:12px;background:rgba(16,47,58,.96);color:#fff;box-shadow:0 8px 28px #0003;pointer-events:none}
+.lab-status strong{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.lab-status p{margin:6px 0 0;font-size:12px;line-height:1.45;color:#d8e5df}
+.lab-status output{font-variant-numeric:tabular-nums;font-weight:700;color:#cce3c9}
+@media(max-width:600px){.lab-status{top:auto;bottom:12px;right:12px;width:220px}}
+</style>
+</head>
+<body>
+<iframe id="site-frame" title="DOF Magazine — prueba de navegación" src="https://rolo710811.github.io/Magazine/"></iframe>
+<aside class="lab-status" aria-live="polite">
+<strong>DOF · Persistent shell test</strong>
+<p>El marco exterior permanece activo mientras navegas dentro de DOF.</p>
+<p>Tiempo activo: <output id="elapsed">00:00</output></p>
+</aside>
+<script>
+(function(){
+ const started=Date.now(), out=document.getElementById('elapsed');
+ function tick(){const seconds=Math.floor((Date.now()-started)/1000);out.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+ tick();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
