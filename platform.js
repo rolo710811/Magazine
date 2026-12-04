@@ -156,7 +156,7 @@
   const state={size:saved.size||'normal',dark:!!saved.dark,contrast:!!saved.contrast,spacing:!!saved.spacing,language:saved.language||'en'};
   const apply=()=>{document.body.classList.toggle('dof-large',state.size==='large');document.body.classList.toggle('dof-larger',state.size==='larger');document.body.classList.toggle('dof-dark',state.dark);document.body.classList.toggle('dof-contrast',state.contrast);document.body.classList.toggle('dof-spaced',state.spacing);try{localStorage.setItem('dof-accessibility',JSON.stringify(state))}catch(e){}};
   apply();
-  const make=(tag,attrs,parent,html)=>{const el=document.createElement(tag);Object.entries(attrs||{}).forEach(([k,v])=>{if(k==='class')el.className=v;else if(k==='text')el.textContent=v;else el.setAttribute(k,v)});if(html!==undefined)el.innerHTML=html;if(parent)parent.appendChild(el);return el};
+  function make(tag,attrs,parent,html){const el=document.createElement(tag);Object.entries(attrs||{}).forEach(([k,v])=>{if(k==='class')el.className=v;else if(k==='text')el.textContent=v;else el.setAttribute(k,v)});if(html!==undefined)el.innerHTML=html;if(parent)parent.appendChild(el);return el}
   const accessBtn=make('button',{class:'dof-float dof-access-launch',type:'button','aria-expanded':'false','aria-controls':'dof-access-panel',text:'Accessibility / Inclusión'},document.body);
   const access=make('section',{class:'dof-panel dof-access-panel',id:'dof-access-panel',hidden:'', 'aria-label':'Accessibility preferences'},document.body);
   const accessClose=make('button',{class:'dof-close',type:'button','aria-label':'Close accessibility panel',text:'×'},access);
