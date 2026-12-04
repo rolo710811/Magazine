@@ -13,6 +13,53 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="platform.css">
   <script src="platform.js" defer></script>
+  <style>
+    .learn-page{--learn-ink:#17343b;--learn-muted:#64777a;--learn-paper:#f5f4ef;color:var(--learn-ink)}
+    .learn-page a:focus-visible{outline:3px solid #bd8052;outline-offset:4px}
+    .learn-hero{display:grid;grid-template-columns:1.02fr .98fr;min-height:560px;background:#102f3a;color:#fff;overflow:hidden}
+    .learn-hero-copy{padding:clamp(36px,7vw,92px);display:flex;flex-direction:column;justify-content:center}
+    .learn-hero .p-kicker,.learn-hero .learn-overline{color:#c6d4d1;letter-spacing:.14em;font-size:.72rem;font-weight:700}
+    .learn-overline{margin:28px 0 12px}
+    .learn-hero h1{font:500 clamp(3.1rem,6vw,6.1rem)/.98 'Playfair Display',serif;letter-spacing:-.045em;margin:0}
+    .learn-hero h1 em,.learn-intro h2 em,.learn-contribute h2 em{color:#d5a77e;font-weight:500}
+    .learn-lede{max-width:540px;color:#d8e0dd;line-height:1.8;font-size:1.04rem;margin:26px 0}
+    .learn-hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+    .learn-text-link{color:#fff;text-decoration:none;border-bottom:1px solid #829a9b;padding:9px 0}
+    .learn-hero-note{display:flex;justify-content:space-between;gap:16px;margin-top:55px;padding-top:18px;border-top:1px solid #496168;color:#bdccca;font-size:.65rem;letter-spacing:.12em}
+    .learn-hero-image{position:relative;min-height:440px}
+    .learn-hero-image img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+    .learn-hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,29,34,.45),transparent 48%)}
+    .learn-image-caption{position:absolute;z-index:1;bottom:28px;left:30px;color:#fff;font-size:.68rem;letter-spacing:.16em}
+    .dof-breadcrumb{padding:15px clamp(20px,5vw,72px);background:#f5f4ef}
+    .learn-intro{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;padding:90px clamp(24px,8vw,120px) 48px;background:var(--learn-paper)}
+    .learn-intro .p-kicker,.learn-contribute .p-kicker{color:#8b6548;font-size:.7rem;letter-spacing:.15em;font-weight:700}
+    .learn-intro h2,.learn-contribute h2{font:500 clamp(2.5rem,4.5vw,4.4rem)/1.05 'Playfair Display',serif;margin:18px 0 0;letter-spacing:-.035em}
+    .learn-intro>p{max-width:560px;color:var(--learn-muted);line-height:1.9;margin:0 0 7px}
+    .learn-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:24px clamp(24px,8vw,120px) 100px;background:var(--learn-paper)}
+    .learn-path-card{display:grid;grid-template-columns:.95fr 1.05fr;min-height:245px;background:#fff;text-decoration:none;color:inherit;transition:transform .2s ease,box-shadow .2s ease}
+    .learn-path-card:hover{transform:translateY(-4px);box-shadow:0 14px 35px #18343b12}
+    .learn-path-image{position:relative;min-height:245px;overflow:hidden}
+    .learn-path-image img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .4s ease}
+    .learn-path-card:hover .learn-path-image img{transform:scale(1.04)}
+    .learn-path-image span{position:absolute;left:14px;bottom:14px;color:#fff;background:#102f3acc;padding:7px 9px;font-size:.58rem;letter-spacing:.1em}
+    .learn-path-copy{padding:25px 24px;display:flex;flex-direction:column;align-items:flex-start}
+    .learn-path-copy .p-kicker{font-size:.62rem;letter-spacing:.12em;color:#98704f;font-weight:700}
+    .learn-path-copy h3{font:500 clamp(1.35rem,2vw,1.8rem)/1.15 'Playfair Display',serif;margin:12px 0}
+    .learn-path-copy p{font-size:.88rem;line-height:1.65;color:var(--learn-muted);margin:0 0 20px}
+    .learn-card-link{margin-top:auto;color:#17343b;font-size:.78rem;font-weight:700;border-bottom:1px solid #c9b5a1;padding-bottom:5px}
+    .learn-card-link b{margin-left:9px}
+    .learn-quote-band{padding:74px 24px;text-align:center;background:#e7e9e3}
+    .learn-quote-band p{max-width:850px;margin:0 auto 20px;font:italic 500 clamp(1.8rem,3.5vw,3.1rem)/1.25 'Playfair Display',serif;color:#24434a}
+    .learn-quote-band span{font-size:.68rem;letter-spacing:.16em;color:#687b79}
+    .learn-contribute{display:flex;justify-content:space-between;align-items:center;gap:40px;padding:85px clamp(24px,8vw,120px);background:#102f3a;color:#fff}
+    .learn-contribute>div{max-width:650px}
+    .learn-contribute h2{margin:16px 0}
+    .learn-contribute p{max-width:600px;line-height:1.8;color:#d1ddda}
+    .learn-contribute .p-button{flex-shrink:0}
+    @media(max-width:900px){.learn-hero{grid-template-columns:1fr}.learn-hero-copy{padding:58px 7vw}.learn-hero-image{min-height:390px}.learn-intro{padding:65px 7vw 35px}.learn-paths{padding:20px 7vw 70px}.learn-path-card{grid-template-columns:1fr}.learn-path-image{min-height:210px}.learn-path-copy{min-height:220px}}
+    @media(max-width:600px){.learn-hero{min-height:0}.learn-hero-copy{padding:48px 24px 34px}.learn-hero h1{font-size:clamp(3rem,14vw,4.4rem)}.learn-hero-image{min-height:300px}.learn-hero-note{margin-top:36px;font-size:.55rem}.learn-intro{grid-template-columns:1fr;gap:22px;padding:55px 24px 28px}.learn-paths{grid-template-columns:1fr;gap:16px;padding:16px 24px 58px}.learn-path-card{grid-template-columns:1fr}.learn-path-image{min-height:220px}.learn-path-copy{min-height:0;padding:24px}.learn-contribute{padding:58px 24px;align-items:flex-start;flex-direction:column;gap:22px}.learn-quote-band{padding:58px 24px}}
+    @media(prefers-reduced-motion:reduce){.learn-path-card,.learn-path-image img{transition:none}.learn-path-card:hover{transform:none}.learn-path-card:hover .learn-path-image img{transform:none}}
+  </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -31,12 +78,7 @@
   </nav>
   <div class="p-actions"><button class="p-button secondary p-install" data-install>Install app</button><a class="p-button" href="auth.html">Join DOF</a></div>
 </header>
-<nav class="dof-breadcrumb" aria-label="Breadcrumb">
-  <ol>
-    <li><a href="index.html">Home</a></li>
-    <li aria-current="page">Learn</li>
-  </ol>
-</nav>
+<nav class="dof-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Learn</li></ol></nav>
 <main id="main" class="p-main learn-page">
   <section class="learn-hero">
     <div class="learn-hero-copy">
@@ -49,45 +91,20 @@
     </div>
     <div class="learn-hero-image"><img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=1400&q=85" alt="Photographer holding a camera while working outdoors"><span class="learn-image-caption">THE FIRST STEP IS TO LOOK CLOSER.</span></div>
   </section>
-
   <section class="learn-intro" id="learning-paths">
     <div><span class="p-kicker">01 / START WHERE YOU ARE</span><h2>Understand the tools.<br><em>Trust your eye.</em></h2></div>
     <p>Whether you are learning your first camera or refining an established practice, explore a subject that interests you. Each path leads to DOF's relevant editorial section, where published guides and stories will appear as they become available.</p>
   </section>
-
-  <section class="learn-paths">
-    <a class="learn-path-card learn-path-feature" href="tutorials.html">
-      <div class="learn-path-image"><img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=1200&q=85" alt="Camera and lens ready for a photography lesson"><span>01 / THE FOUNDATIONS</span></div>
-      <div class="learn-path-copy"><span class="p-kicker">START WITH THE BASICS</span><h3>Camera & exposure</h3><p>Get familiar with aperture, shutter speed, ISO, focus and the decisions that shape an image.</p><span class="learn-card-link">Explore tutorials <b aria-hidden="true">↗</b></span></div>
-    </a>
-    <a class="learn-path-card" href="tutorials.html">
-      <div class="learn-path-image"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85" alt="Golden sunlight illuminating a natural landscape"><span>02 / THE VISUAL LANGUAGE</span></div>
-      <div class="learn-path-copy"><span class="p-kicker">SHAPE THE FRAME</span><h3>Light & composition</h3><p>Explore natural light, contrast, perspective, colour, balance and visual storytelling.</p><span class="learn-card-link">Explore tutorials <b aria-hidden="true">↗</b></span></div>
-    </a>
-    <a class="learn-path-card" href="reviews.html">
-      <div class="learn-path-image"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85" alt="Creative workstation with a computer for image editing"><span>03 / THE DIGITAL WORKFLOW</span></div>
-      <div class="learn-path-copy"><span class="p-kicker">REFINE YOUR PROCESS</span><h3>Editing & workflow</h3><p>Understand post-production, file management, colour and preparing images for sharing or print.</p><span class="learn-card-link">Explore tools & reviews <b aria-hidden="true">↗</b></span></div>
-    </a>
-    <a class="learn-path-card" href="behind-the-image.html">
-      <div class="learn-path-image"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85" alt="Night sky over a mountain landscape"><span>04 / THE WIDER PICTURE</span></div>
-      <div class="learn-path-copy"><span class="p-kicker">LOOK BACK TO SEE FORWARD</span><h3>History & visual culture</h3><p>Discover influential photographers, movements, processes and the images that changed how we see.</p><span class="learn-card-link">Explore visual stories <b aria-hidden="true">↗</b></span></div>
-    </a>
-    <a class="learn-path-card" href="reviews.html">
-      <div class="learn-path-image"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85" alt="Digital camera and lens viewed close up"><span>05 / TOOLS & TECHNOLOGY</span></div>
-      <div class="learn-path-copy"><span class="p-kicker">MAKE INFORMED CHOICES</span><h3>Equipment & innovation</h3><p>Explore cameras, lenses, accessories, software and emerging approaches to image-making.</p><span class="learn-card-link">Explore reviews <b aria-hidden="true">↗</b></span></div>
-    </a>
-    <a class="learn-path-card" href="resources.html">
-      <div class="learn-path-image"><img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=85" alt="People gathering for a creative learning event"><span>06 / KEEP EXPLORING</span></div>
-      <div class="learn-path-copy"><span class="p-kicker">LEARN WITH OTHERS</span><h3>Resources & opportunities</h3><p>Find learning resources, exhibitions, workshops and opportunities shared by the DOF community.</p><span class="learn-card-link">Explore resources <b aria-hidden="true">↗</b></span></div>
-    </a>
+  <section class="learn-paths" aria-label="Photography learning paths">
+    <a class="learn-path-card" href="tutorials.html"><div class="learn-path-image"><img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=1200&q=85" alt="Camera and lens ready for a photography lesson"><span>01 / THE FOUNDATIONS</span></div><div class="learn-path-copy"><span class="p-kicker">START WITH THE BASICS</span><h3>Camera & exposure</h3><p>Get familiar with aperture, shutter speed, ISO, focus and the decisions that shape an image.</p><span class="learn-card-link">Explore tutorials <b aria-hidden="true">↗</b></span></div></a>
+    <a class="learn-path-card" href="tutorials.html"><div class="learn-path-image"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85" alt="Golden sunlight illuminating a natural landscape"><span>02 / THE VISUAL LANGUAGE</span></div><div class="learn-path-copy"><span class="p-kicker">SHAPE THE FRAME</span><h3>Light & composition</h3><p>Explore natural light, contrast, perspective, colour, balance and visual storytelling.</p><span class="learn-card-link">Explore tutorials <b aria-hidden="true">↗</b></span></div></a>
+    <a class="learn-path-card" href="reviews.html"><div class="learn-path-image"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85" alt="Creative workstation with a computer for image editing"><span>03 / THE DIGITAL WORKFLOW</span></div><div class="learn-path-copy"><span class="p-kicker">REFINE YOUR PROCESS</span><h3>Editing & workflow</h3><p>Understand post-production, file management, colour and preparing images for sharing or print.</p><span class="learn-card-link">Explore tools & reviews <b aria-hidden="true">↗</b></span></div></a>
+    <a class="learn-path-card" href="behind-the-image.html"><div class="learn-path-image"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85" alt="Night sky over a mountain landscape"><span>04 / THE WIDER PICTURE</span></div><div class="learn-path-copy"><span class="p-kicker">LOOK BACK TO SEE FORWARD</span><h3>History & visual culture</h3><p>Discover influential photographers, movements, processes and the images that changed how we see.</p><span class="learn-card-link">Explore visual stories <b aria-hidden="true">↗</b></span></div></a>
+    <a class="learn-path-card" href="reviews.html"><div class="learn-path-image"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85" alt="Digital camera and lens viewed close up"><span>05 / TOOLS & TECHNOLOGY</span></div><div class="learn-path-copy"><span class="p-kicker">MAKE INFORMED CHOICES</span><h3>Equipment & innovation</h3><p>Explore cameras, lenses, accessories, software and emerging approaches to image-making.</p><span class="learn-card-link">Explore reviews <b aria-hidden="true">↗</b></span></div></a>
+    <a class="learn-path-card" href="resources.html"><div class="learn-path-image"><img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=85" alt="People gathering for a creative learning event"><span>06 / KEEP EXPLORING</span></div><div class="learn-path-copy"><span class="p-kicker">LEARN WITH OTHERS</span><h3>Resources & opportunities</h3><p>Find learning resources, exhibitions, workshops and opportunities shared by the DOF community.</p><span class="learn-card-link">Explore resources <b aria-hidden="true">↗</b></span></div></a>
   </section>
-
   <section class="learn-quote-band"><p>“The camera is an instrument that teaches people how to see without a camera.”</p><span>— DOROTHEA LANGE</span></section>
-
-  <section class="learn-contribute">
-    <div><span class="p-kicker">KNOWLEDGE GROWS WHEN IT IS SHARED</span><h2>Have something<br><em>worth teaching?</em></h2><p>DOF welcomes thoughtful tutorial proposals, practical demonstrations and educational perspectives from photographers, educators and experienced image-makers.</p></div>
-    <a class="p-button" href="community.html#submissions">Propose a tutorial <span aria-hidden="true">↗</span></a>
-  </section>
+  <section class="learn-contribute"><div><span class="p-kicker">KNOWLEDGE GROWS WHEN IT IS SHARED</span><h2>Have something<br><em>worth teaching?</em></h2><p>DOF welcomes thoughtful tutorial proposals, practical demonstrations and educational perspectives from photographers, educators and experienced image-makers.</p></div><a class="p-button" href="community.html#submissions">Propose a tutorial <span aria-hidden="true">↗</span></a></section>
 </main>
 <footer class="p-footer"><a href="index.html">DOF MAGAZINE</a><span>DEPTH OF FIELD · NIAGARA REGION</span><a href="auth.html">JOIN THE COMMUNITY</a></footer>
 </body>
