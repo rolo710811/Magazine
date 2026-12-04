@@ -70,7 +70,7 @@ h1{font:600 19px/1.2 Georgia,serif;margin:7px 0 5px}
     buildVoices();
   }
   function buildVoices(){
-    voices.forEach(v=>{try{v.osc.stop()}catch(e){}});
+    voices.forEach(v=>{try{v.osc.stop();v.lfo.stop()}catch(e){}});
     voices=[];
     if(!ctx) return;
     const preset=presets[current];
