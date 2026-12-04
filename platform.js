@@ -65,7 +65,7 @@
     }
 // Keep internal-page navigation visible while scrolling, matching the homepage header.
   const stickyStyle=make('style',{},document.head);
-  stickyStyle.textContent='.p-header{position:sticky;top:0;z-index:1000;background:var(--paper,#f3f4ed)}.p-header .p-submenu{z-index:1002}';
+  stickyStyle.textContent='.p-header{position:sticky;top:0;z-index:1000;background:var(--paper,#f3f4ed)}.p-header .p-submenu{z-index:1002}.p-footer,.site-footer{flex-wrap:wrap}.dof-secondary-footer{background:#102f3a;color:#d6e1dc;padding:19px 8vw;display:flex;justify-content:center;gap:clamp(15px,3vw,34px);flex-wrap:wrap;border-top:1px solid #ffffff20}.dof-secondary-footer a{font:700 9px var(--sans,Arial);letter-spacing:1px;color:#d6e1dc;text-transform:uppercase}.dof-secondary-footer a:hover{color:#b7d0b8}.dof-legal-line{flex:0 0 100%;width:100%;padding:16px 8vw;background:#081e25;color:#aebfba;text-align:center;font:9px/1.7 var(--sans,Arial);letter-spacing:.45px}@media(max-width:700px){.dof-secondary-footer{padding:18px 6vw;gap:14px 20px}.dof-legal-line{padding:14px 6vw}}';
   // A consistent secondary navigation and shared copyright on every DOF page.
   const footer=document.querySelector('.site-footer,.p-footer');
   if(footer&&!document.querySelector('.dof-secondary-footer')){
