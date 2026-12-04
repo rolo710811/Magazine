@@ -7,7 +7,9 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Arial,sans-serif;background:#102f3a}
 #site-frame{display:block;width:100%;height:100%;border:0;background:#f3f4ed}
-.sound-launcher{position:fixed;z-index:100000;right:18px;bottom:18px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:13px 18px;background:#102f3a;color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;box-shadow:0 8px 28px #0004;cursor:pointer}\n.sound-dock{position:fixed;z-index:99999;right:18px;bottom:76px;width:min(340px,calc(100vw - 28px));padding:17px;border:1px solid rgba(255,255,255,.22);border-radius:15px;background:rgba(16,47,58,.97);color:#fff;box-shadow:0 12px 36px #0004}\n.sound-dock[hidden]{display:none}
+.sound-launcher{position:fixed;z-index:100000;right:18px;bottom:18px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:13px 18px;background:#102f3a;color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;box-shadow:0 8px 28px #0004;cursor:pointer}
+.sound-dock{position:fixed;z-index:99999;right:18px;bottom:76px;width:min(340px,calc(100vw - 28px));padding:17px;border:1px solid rgba(255,255,255,.22);border-radius:15px;background:rgba(16,47,58,.97);color:#fff;box-shadow:0 12px 36px #0004}
+.sound-dock[hidden]{display:none}
 .eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#b9d3c4}
 h1{font:600 19px/1.2 Georgia,serif;margin:7px 0 5px}
 .intro{font-size:11px;line-height:1.45;color:#d4e0dc;margin:0 0 13px}
@@ -27,7 +29,8 @@ h1{font:600 19px/1.2 Georgia,serif;margin:7px 0 5px}
 </head>
 <body>
 <iframe id="site-frame" title="DOF Magazine — prueba de navegación" src="https://rolo710811.github.io/Magazine/"></iframe>
-<button class="sound-launcher" id="sound-launcher" type="button" aria-expanded="false" aria-controls="sound-dock">♫ MOOD &amp; SOUND</button>\n<aside class="sound-dock" id="sound-dock" aria-label="DOF Mood and Sound player" hidden>
+<button class="sound-launcher" id="sound-launcher" type="button" aria-expanded="false" aria-controls="sound-dock">♫ MOOD &amp; SOUND</button>
+<aside class="sound-dock" id="sound-dock" aria-label="DOF Mood and Sound player" hidden>
   <div class="eyebrow">DOF · Culture · Art · Ideas · Discovery</div>
   <h1>Mood &amp; Sound</h1>
   <p class="intro">Choose an atmosphere for your visit. Sound starts only when you press play and stays here as you explore DOF.</p>
@@ -48,7 +51,10 @@ h1{font:600 19px/1.2 Georgia,serif;margin:7px 0 5px}
   const started = Date.now();
   const elapsed = document.getElementById('elapsed');
   const state = document.getElementById('state');
-  const toggle = document.getElementById('toggle');\n  const launcher = document.getElementById('sound-launcher');\n  const dock = document.getElementById('sound-dock');\n  launcher.addEventListener('click',()=>{const opening=dock.hidden;dock.hidden=!opening;launcher.setAttribute('aria-expanded',String(opening));launcher.textContent=opening?'× CLOSE SOUND':'♫ MOOD & SOUND';});
+  const toggle = document.getElementById('toggle');
+  const launcher = document.getElementById('sound-launcher');
+  const dock = document.getElementById('sound-dock');
+  launcher.addEventListener('click',()=>{const opening=dock.hidden;dock.hidden=!opening;launcher.setAttribute('aria-expanded',String(opening));launcher.textContent=opening?'× CLOSE SOUND':'♫ MOOD & SOUND';});
   const volume = document.getElementById('volume');
   const moodButtons = [...document.querySelectorAll('[data-mood]')];
   const presets = {
