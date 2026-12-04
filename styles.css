@@ -67,6 +67,5 @@
 .dof-secondary-footer a{font:700 9px var(--sans);letter-spacing:1px;color:#d6e1dc;text-transform:uppercase}
 .dof-secondary-footer a:hover{color:#b7d0b8}
 .dof-legal-line{padding:16px 8vw;background:#081e25;color:#aebfba;text-align:center;font:9px/1.7 var(--sans);letter-spacing:.45px}
-@media(max-width:700px){.sponsor-opportunity{padding:24px 7vw 34px}.sponsor-opportunity-inner{display:block}.sponsor-link{margin-top:18px}.dof-secondary-footer{padding:18px 6vw;gap:14px 20px}.dof-legal-line{padding:14px 6vw}}
 @media(max-width:900px){.sponsor-opportunity{padding:34px 6vw 40px}.sponsor-opportunity-inner{grid-template-columns:1fr;gap:26px}.sponsor-copy{max-width:680px}.sponsor-carousel-placeholder{min-height:210px}}
 @media(max-width:700px){.sponsor-opportunity{padding:25px 6vw 32px}.sponsor-opportunity-inner{padding:26px 0}.sponsor-copy h2{font-size:32px}.sponsor-copy p{font-size:11px}.sponsor-link{margin-top:18px}.sponsor-carousel-placeholder{min-height:175px;aspect-ratio:4/3;padding:20px}.sponsor-placeholder-title{font-size:27px}.dof-secondary-footer{padding:18px 6vw;gap:14px 20px}.dof-legal-line{padding:14px 6vw}}
