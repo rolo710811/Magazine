@@ -138,3 +138,52 @@
 .learn-contribute>.p-button{white-space:nowrap;flex-shrink:0}
 @media(max-width:900px){.learn-hero{grid-template-columns:1fr}.learn-hero-copy{padding:65px 8vw 45px}.learn-hero-image{min-height:360px}.learn-hero-image img{min-height:360px;max-height:480px}.learn-intro{padding:70px 8vw 35px}.learn-paths{padding:20px 8vw 75px;gap:18px}.learn-path-card,.learn-path-feature{grid-template-columns:1fr}.learn-path-image,.learn-path-image img{min-height:230px}.learn-path-copy{min-height:210px}}
 @media(max-width:600px){.dof-breadcrumb{padding:11px 6vw}.dof-breadcrumb li{font-size:9px}.dof-breadcrumb li+li:before{margin:0 8px}.learn-hero-copy{padding:55px 7vw 35px}.learn-hero h1{font-size:54px}.learn-hero-note{font-size:7px;margin-top:45px}.learn-hero-image{min-height:300px}.learn-hero-image img{min-height:300px}.learn-intro{grid-template-columns:1fr;gap:22px;padding:60px 7vw 30px}.learn-intro h2,.learn-contribute h2{font-size:40px}.learn-paths{grid-template-columns:1fr;padding:18px 7vw 65px}.learn-path-card,.learn-path-feature{grid-template-columns:1fr}.learn-path-image,.learn-path-image img{min-height:230px}.learn-path-copy{padding:23px;min-height:190px}.learn-quote-band{padding:55px 7vw}.learn-contribute{display:block;padding:65px 7vw}.learn-contribute>.p-button{margin-top:25px}}
+
+
+/* Tutorials and Tech Tips learning page */
+.tutorials-page{background:#f5f6f0}
+.tutorials-hero{display:grid;grid-template-columns:1.02fr .98fr;min-height:590px;background:#102f3a;color:#fff}
+.tutorials-hero-copy{padding:70px 7vw 48px 9vw;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.tutorials-overline{font-size:9px;letter-spacing:2px;color:#b7cbbd;margin:32px 0 12px;font-weight:700}
+.tutorials-hero h1{font:500 clamp(54px,6.8vw,88px)/.98 var(--serif);letter-spacing:-3px;margin:0 0 25px}
+.tutorials-hero h1 em{color:var(--sage);font-weight:500}
+.tutorials-hero-copy>p{max-width:470px;color:#d2dfd9;font-size:13px;line-height:1.95}
+.tutorials-hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:18px}
+.tutorials-button-light{background:#f3f4ed;color:#102f3a;border-color:#f3f4ed}
+.tutorials-button-light span{color:var(--green);margin-left:12px}
+.tutorials-back-link{font-size:10px;font-weight:700;color:#dce7df}
+.tutorials-hero-note{width:100%;display:flex;justify-content:space-between;gap:15px;margin-top:58px;padding-top:18px;border-top:1px solid #ffffff35;color:#a9c0b6;font-size:8px;letter-spacing:1.4px}
+.tutorials-hero-image{position:relative;min-height:520px;overflow:hidden}
+.tutorials-hero-image:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(0deg,rgba(8,32,39,.55),transparent)}
+.tutorials-hero-image img{width:100%;height:100%;min-height:520px;object-fit:cover;filter:saturate(.78)}
+.tutorials-hero-image>span{position:absolute;z-index:1;bottom:25px;left:28px;color:white;font-size:8px;letter-spacing:1.5px}
+.tutorials-intro,.tutorials-library-heading{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:end}
+.tutorials-intro{padding:90px 9vw 42px}
+.tutorials-intro h2,.tutorials-library-heading h2,.tutorials-contribute h2{font:500 clamp(38px,4.5vw,58px)/1.06 var(--serif);letter-spacing:-1.5px;margin:16px 0 0}
+.tutorials-intro h2 em,.tutorials-library-heading h2 em,.tutorials-contribute h2 em{color:var(--green);font-weight:500}
+.tutorials-intro>p,.tutorials-library-heading>p{font-size:12px;line-height:1.95;color:#647779;margin:0 0 5px;max-width:560px}
+.tutorials-paths{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px;padding:25px 9vw 90px}
+.tutorial-path{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);min-width:0}
+.tutorial-path-image{height:235px;position:relative;overflow:hidden;background:#dce5dc}
+.tutorial-path-feature .tutorial-path-image{height:285px}
+.tutorial-path-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tutorial-path:hover .tutorial-path-image img{transform:scale(1.04)}
+.tutorial-path-image>span{position:absolute;left:16px;top:16px;background:#f3f4ed;color:#315e58;padding:9px 11px;font-size:8px;letter-spacing:1.1px;font-weight:700}
+.tutorial-path-copy{padding:24px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.tutorial-path-copy h3{font:500 27px/1.15 var(--serif);margin:12px 0}
+.tutorial-path-copy p{font-size:11px;line-height:1.85;color:#687a7c;margin:0 0 22px}
+.tutorial-path-copy>span:last-child{margin-top:auto;font-size:8px;letter-spacing:1.2px;font-weight:700;color:var(--green)}
+.tutorials-library{padding:85px 9vw 100px;background:#e8eee7}
+.tutorials-library-heading{margin-bottom:30px}
+.tutorials-library .journal-grid{margin-top:25px}
+.tutorials-library .topic-empty-note{background:#f8faf6}
+.tutorials-quote{padding:72px 9vw;background:#102f3a;color:#fff;text-align:center}
+.tutorials-quote p{font:500 clamp(26px,3.6vw,43px)/1.3 var(--serif);margin:0 auto 18px;max-width:900px}
+.tutorials-quote span{font-size:8px;letter-spacing:1.8px;color:#b7cbbd}
+.tutorials-contribute{display:flex;align-items:center;justify-content:space-between;gap:45px;padding:90px 9vw;background:#f5f6f0}
+.tutorials-contribute>div{max-width:650px}
+.tutorials-contribute h2{margin-bottom:18px}
+.tutorials-contribute p{max-width:590px;color:#647779;font-size:12px;line-height:1.95;margin:0}
+.tutorials-contribute>.p-button{white-space:nowrap;flex-shrink:0}
+@media(max-width:900px){.tutorials-hero{grid-template-columns:1fr}.tutorials-hero-copy{padding:65px 8vw 45px}.tutorials-hero-image,.tutorials-hero-image img{min-height:360px;max-height:480px}.tutorials-intro,.tutorials-library-heading{grid-template-columns:1fr;gap:20px}.tutorials-paths{grid-template-columns:1fr 1fr;padding:20px 8vw 75px}.tutorial-path-feature{grid-column:1/-1}.tutorial-path-feature .tutorial-path-image{height:280px}.tutorials-library{padding:75px 8vw}.tutorials-contribute{padding:75px 8vw}}
+@media(max-width:600px){.tutorials-hero-copy{padding:55px 7vw 35px}.tutorials-hero h1{font-size:55px}.tutorials-hero-note{font-size:7px;margin-top:42px}.tutorials-hero-image,.tutorials-hero-image img{min-height:300px}.tutorials-intro{padding:60px 7vw 30px}.tutorials-intro h2,.tutorials-library-heading h2,.tutorials-contribute h2{font-size:40px}.tutorials-paths{grid-template-columns:1fr;padding:18px 7vw 65px}.tutorial-path-feature{grid-column:auto}.tutorial-path-image,.tutorial-path-feature .tutorial-path-image{height:235px}.tutorials-library{padding:65px 7vw}.tutorials-quote{padding:55px 7vw}.tutorials-contribute{display:block;padding:65px 7vw}.tutorials-contribute>.p-button{margin-top:25px}}
