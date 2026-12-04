@@ -3,6 +3,17 @@
     // Add a consistent, accessible breadcrumb to every internal DOF page.
     const internalHeader=document.querySelector('.p-header');
     const pageMain=document.querySelector('main');
+    // Add the magazine descriptor beside the DOF mark on every page.
+    document.querySelectorAll('.brand,.p-brand').forEach(brand=>{
+      if(!brand.querySelector('.brand-magazine')){
+        const descriptor=document.createElement('span');
+        descriptor.className='brand-magazine';
+        descriptor.textContent='MAGAZINE';
+        const mark=brand.querySelector('.brand-mark');
+        if(mark) mark.insertAdjacentElement('afterend',descriptor);
+        else brand.appendChild(descriptor);
+      }
+    });
     if(internalHeader && pageMain && !document.querySelector('.dof-breadcrumb')){
       const file=(location.pathname.split('/').pop()||'index.html').toLowerCase();
       const routes={
@@ -76,7 +87,56 @@ const installBtn=document.querySelector('[data-install]');
   body.dof-dark{background:#121a1d!important;color:#f3f5f4!important}body.dof-dark main,body.dof-dark section,body.dof-dark article,body.dof-dark header,body.dof-dark footer{background-color:#182326!important;color:#f3f5f4!important}body.dof-dark p,body.dof-dark li,body.dof-dark h1,body.dof-dark h2,body.dof-dark h3,body.dof-dark a{color:#f3f5f4!important}
   body.dof-contrast{filter:contrast(1.45)}body.dof-contrast .dof-panel{filter:none}
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-  @media(max-width:560px){.dof-float{bottom:10px;padding:11px 13px;font-size:12px}.dof-chat-launch{right:10px}.dof-access-launch{left:10px}.dof-panel{bottom:62px;max-height:72vh}}
+  /* DOF identity, refined assistant panels and responsive floating controls */
+  .brand-magazine{display:inline-block;font:700 9px/1 var(--sans,Arial,sans-serif);letter-spacing:2.5px;color:#477b64;margin-left:10px;padding-left:11px;border-left:1px solid rgba(16,47,58,.22);vertical-align:middle}
+  .p-brand .brand-magazine{font-size:8px;letter-spacing:2px}
+  .dof-float{min-height:46px;padding:13px 19px;border:1px solid rgba(255,255,255,.72);box-shadow:0 8px 24px rgba(9,35,42,.22);letter-spacing:.15px;transition:transform .2s,box-shadow .2s}
+  .dof-float:hover{transform:translateY(-2px);box-shadow:0 11px 28px rgba(9,35,42,.28)}
+  .dof-chat-launch{right:22px;background:#102f3a}
+  .dof-access-launch{left:22px;background:#477b64}
+  .dof-panel{width:min(410px,calc(100vw - 36px));max-height:min(76vh,680px);padding:22px;border:1px solid #d8e2dc;border-radius:18px;box-shadow:0 18px 55px rgba(8,32,39,.24);font:14px/1.6 var(--sans,Arial,sans-serif)}
+  .dof-chat-panel{right:18px;display:flex;flex-direction:column;gap:10px}
+  .dof-access-panel{left:18px}
+  .dof-panel h2{font:600 23px/1.2 var(--serif,Georgia,serif);letter-spacing:-.3px;color:#102f3a;margin:2px 35px 7px 0}
+  .dof-panel>p{font-size:12px;line-height:1.7;color:#627675;margin:0 0 5px}
+  .dof-panel .dof-close{position:absolute;right:13px;top:12px;width:36px;height:36px;border-radius:50%;background:#edf2ed;color:#102f3a;font-size:23px;line-height:1}
+  .dof-chat-log{height:clamp(170px,32vh,270px);flex:1 1 auto;min-height:130px;border:1px solid #e0e8e2;border-radius:13px;background:#f7f9f5;padding:12px;margin:2px 0;overscroll-behavior:contain}
+  .dof-chat-msg{max-width:92%;padding:11px 13px;border-radius:13px;font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+  .dof-chat-bot{background:#e8efe8;color:#24433f;border-bottom-left-radius:4px}
+  .dof-chat-user{background:#102f3a;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+  .dof-chat-quick{gap:7px;margin:0 0 2px}
+  .dof-chip,.dof-control{border:1px solid #cbd9cf;border-radius:999px;background:#f4f7f2;color:#244b45;padding:9px 13px;font-size:11px;font-weight:600;line-height:1.35}
+  .dof-chip:hover,.dof-control:hover{background:#e5eee5;border-color:#7d9c87}
+  .dof-chat-form{display:flex;gap:8px;align-items:stretch;padding-top:10px;border-top:1px solid #e4ebe5}
+  .dof-chat-form input{width:100%;min-height:46px;padding:11px 13px;border:1px solid #c8d5ce;border-radius:11px;background:#fff;color:#102f3a;font:13px var(--sans,Arial,sans-serif)}
+  .dof-chat-form button{flex:0 0 auto;min-width:76px;border:0;border-radius:11px;background:#102f3a;color:#fff;padding:10px 15px;font-size:12px;font-weight:700}
+  .dof-access-controls{gap:13px}
+  .dof-access-controls fieldset{min-width:0;border:1px solid #dce5dd;border-radius:13px;padding:13px;background:#fafbf8}
+  .dof-access-controls legend{padding:0 5px;color:#315d52;font-size:11px;font-weight:700}
+  .dof-access-controls .dof-row{gap:7px}
+  .dof-access-controls label{display:flex;align-items:center;gap:9px;font-size:12px;color:#344f4b}
+  .dof-access-controls select{max-width:100%;min-height:42px;border:1px solid #cbd9cf;border-radius:9px;background:#fff;padding:8px;color:#102f3a}
+  .dof-access-controls input[type=checkbox]{width:18px;height:18px;accent-color:#477b64}
+  .dof-access-controls .dof-control{white-space:normal}
+  .dof-access-controls p{font-size:11px;line-height:1.6;color:#687b76}
+  @media(max-width:700px){
+    .brand-magazine{font-size:8px;letter-spacing:1.7px;margin-left:7px;padding-left:8px}
+    .dof-float{position:fixed;bottom:10px;width:calc(50% - 16px);min-height:48px;padding:11px 8px;border-radius:13px;font-size:11px;line-height:1.2;white-space:normal;text-align:center}
+    .dof-chat-launch{right:10px;left:auto}
+    .dof-access-launch{left:10px;right:auto}
+    .dof-panel{position:fixed;left:10px!important;right:10px!important;bottom:70px!important;width:auto;max-width:none;max-height:calc(100dvh - 88px);padding:18px 15px;border-radius:17px;overflow-y:auto;overscroll-behavior:contain}
+    .dof-chat-log{height:clamp(120px,27vh,220px);min-height:105px}
+    .dof-panel h2{font-size:21px}
+    .dof-chat-form input{min-width:0;font-size:16px}
+    .dof-chat-form button{min-width:68px}
+    .dof-access-controls .dof-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .dof-access-controls .dof-control{min-width:0}
+  }
+  @media(max-width:380px){
+    .brand-magazine{font-size:7px;letter-spacing:1.2px;margin-left:5px;padding-left:6px}
+    .dof-float{font-size:10px}
+    .dof-panel{padding:16px 12px}
+  }
   `;
   document.head.appendChild(style);
   const saved=(()=>{try{return JSON.parse(localStorage.getItem('dof-accessibility')||'{}')}catch(e){return {}}})();
