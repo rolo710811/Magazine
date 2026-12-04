@@ -1,2 +1,128 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102f3a"><meta name="description" content="A growing guide to exhibitions, competitions, workshops, conferences, books and learning opportunities."><title>Resources and Events | DOF Magazine</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="images/dof-icon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="platform.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="platform.js" defer></script><script src="topic-page.js" defer></script></head><body><a class="skip-link" href="#main">Skip to content</a><header class="p-header"><a class="p-brand" href="index.html">DOF<span>.</span></a><nav class="p-nav" aria-label="Main navigation"><a href="index.html">Home</a><details class="p-nav-group"><summary>Explore</summary><div class="p-submenu"><a href="magazine.html">Magazine overview</a><a href="photo-stories.html">Photo Stories & Galleries</a><a href="interviews.html">Photographer Interviews</a><a href="tutorials.html">Tutorials & Tech Tips</a><a href="behind-the-image.html">Stories Behind the Images</a><a href="reviews.html">Equipment & Software Reviews</a><a href="photo-essays.html">Reports & Photo Essays</a><a href="opinion.html">Opinion & Debate</a></div></details><a href="learn.html">Learn</a><details class="p-nav-group"><summary>Community</summary><div class="p-submenu"><a href="community.html">Community hub</a><a href="artists.html">Artists</a><a href="resources.html">Resources & Events</a><a href="vip.html">Artist VIP</a></div></details><a href="market.html">Market</a></nav><div class="p-actions"><button class="p-button secondary p-install" data-install>Install app</button><a class="p-button" href="auth.html">Join DOF</a></div></header><main id="main" class="p-main editorial-hub topic-page" data-topic="Resources and Events"><section class="p-hero"><span class="p-kicker">DOF / RESOURCES AND EVENTS</span><h1>Where<br>Photography Happens</h1><p>A growing guide to exhibitions, competitions, workshops, conferences, books and learning opportunities.</p><span class="topic-subtitle">Find ways to learn, participate, connect and experience photography beyond the screen.</span></section><section class="p-wrap"><div class="hub-intro"><div><span class="p-kicker">EXPLORE THE TOPIC</span><h2 class="p-heading">Ideas, images<br><em>and perspectives.</em></h2></div><p class="p-intro">Find ways to learn, participate, connect and experience photography beyond the screen. New editorial features will appear here as they are reviewed and published by DOF.</p></div><p id="topic-status" class="p-note" role="status" aria-live="polite">Loading stories…</p><div id="topic-grid" class="journal-grid" aria-live="polite"></div><div class="topic-empty-note" id="topic-empty-note" hidden>There are no published stories in this section yet. Check back as DOF develops its editorial collection.</div></section><section class="p-band"><div><h2>Have a story for this section?</h2><p>DOF welcomes pitches from photographers, writers, educators and visual storytellers.</p></div><a class="p-button" href="community.html#submissions">Submit an idea ↗</a></section></main><footer class="p-footer"><a href="index.html">DOF MAGAZINE</a><span>DEPTH OF FIELD · NIAGARA REGION</span><a href="community.html">COMMUNITY</a></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102f3a">
+  <meta name="description" content="Discover photography exhibitions, competitions, workshops, conferences, books and learning opportunities with DOF Magazine.">
+  <title>Resources & Events | DOF Magazine</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="images/dof-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="platform.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="platform.js" defer></script>
+  <script src="topic-page.js" defer></script>
+  <style>
+    .resources-page{--r-ink:#17343b;--r-muted:#64777a;--r-paper:#f5f4ef;color:var(--r-ink)}
+    .resources-page a:focus-visible{outline:3px solid #bd8052;outline-offset:4px}
+    .resources-hero{display:grid;grid-template-columns:1fr 1fr;min-height:540px;background:#102f3a;color:#fff;overflow:hidden}
+    .resources-hero-copy{padding:clamp(38px,7vw,94px);display:flex;flex-direction:column;justify-content:center}
+    .resources-hero .p-kicker{color:#c6d4d1;letter-spacing:.15em;font-size:.7rem;font-weight:700}
+    .resources-hero h1{font:500 clamp(3.2rem,6.4vw,6.5rem)/.96 'Playfair Display',serif;letter-spacing:-.045em;margin:30px 0 22px}
+    .resources-hero h1 em{color:#d5a77e;font-weight:500}
+    .resources-hero-copy>p{max-width:540px;color:#d8e0dd;line-height:1.85;font-size:1.02rem}
+    .resources-hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:20px}
+    .resources-hero-link{color:#fff;text-decoration:none;border-bottom:1px solid #829a9b;padding:9px 0}
+    .resources-hero-note{display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding-top:17px;border-top:1px solid #496168;color:#bdccca;font-size:.62rem;letter-spacing:.12em}
+    .resources-hero-image{position:relative;min-height:420px}
+    .resources-hero-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .resources-hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,29,34,.48),transparent 55%)}
+    .resources-image-caption{position:absolute;z-index:1;bottom:27px;left:30px;color:#fff;font-size:.65rem;letter-spacing:.15em}
+    .resources-breadcrumb{padding:15px clamp(20px,5vw,72px);background:var(--r-paper)}
+    .resources-intro{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;padding:82px clamp(24px,8vw,120px) 44px;background:var(--r-paper)}
+    .resources-intro .p-kicker,.resources-categories .p-kicker,.resources-band .p-kicker{color:#8b6548;font-size:.68rem;letter-spacing:.15em;font-weight:700}
+    .resources-intro h2{font:500 clamp(2.5rem,4.5vw,4.35rem)/1.04 'Playfair Display',serif;margin:17px 0 0;letter-spacing:-.035em}
+    .resources-intro h2 em{color:#b47e58;font-weight:500}
+    .resources-intro>p{max-width:570px;color:var(--r-muted);line-height:1.9;margin:0 0 6px}
+    .resources-categories{padding:20px clamp(24px,8vw,120px) 82px;background:var(--r-paper)}
+    .resources-categories-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:24px}
+    .resources-categories-head h2{font:500 clamp(1.8rem,3vw,2.6rem)/1.1 'Playfair Display',serif;margin:10px 0 0}
+    .resources-categories-head>p{max-width:390px;color:var(--r-muted);line-height:1.7;font-size:.88rem;margin:0}
+    .resources-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .resources-category{position:relative;min-height:215px;padding:25px;background:#fff;color:inherit;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s ease,box-shadow .2s ease}
+    .resources-category:hover{transform:translateY(-4px);box-shadow:0 14px 35px #18343b12}
+    .resources-category .number{font-size:.62rem;letter-spacing:.13em;color:#98704f}
+    .resources-category h3{font:500 clamp(1.35rem,2vw,1.8rem)/1.12 'Playfair Display',serif;margin:22px 0 9px}
+    .resources-category p{font-size:.84rem;line-height:1.65;color:var(--r-muted);margin:0}
+    .resources-category .arrow{align-self:flex-end;color:#17343b;font-size:1.2rem;margin-top:16px}
+    .resources-editorial-note{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;align-items:center;padding:70px clamp(24px,8vw,120px);background:#e7e9e3}
+    .resources-editorial-note h2{font:italic 500 clamp(2rem,3.7vw,3.5rem)/1.15 'Playfair Display',serif;color:#24434a;margin:0}
+    .resources-editorial-note p{color:#5e7473;line-height:1.85;margin:0;max-width:650px}
+    .resources-library{padding:78px clamp(24px,8vw,120px) 90px;background:#fff}
+    .resources-library-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:30px}
+    .resources-library-head .p-kicker{color:#8b6548;font-size:.68rem;letter-spacing:.15em;font-weight:700}
+    .resources-library-head h2{font:500 clamp(2.2rem,4vw,3.8rem)/1.05 'Playfair Display',serif;margin:14px 0 0}
+    .resources-library-head p{max-width:420px;color:var(--r-muted);line-height:1.75;font-size:.9rem;margin:0}
+    .resources-library #topic-status{color:var(--r-muted);font-size:.85rem}
+    .resources-library #topic-grid{margin-top:20px}
+    .resources-library .topic-empty-note{padding:28px;background:var(--r-paper);color:var(--r-muted);line-height:1.7}
+    .resources-band{display:flex;justify-content:space-between;align-items:center;gap:40px;padding:76px clamp(24px,8vw,120px);background:#102f3a;color:#fff}
+    .resources-band>div{max-width:650px}
+    .resources-band h2{font:500 clamp(2.2rem,4vw,3.8rem)/1.05 'Playfair Display',serif;margin:15px 0}
+    .resources-band p{max-width:600px;line-height:1.8;color:#d1ddda}
+    .resources-band .p-button{flex-shrink:0}
+    @media(max-width:900px){.resources-hero{grid-template-columns:1fr}.resources-hero-copy{padding:58px 7vw}.resources-hero-image{min-height:360px}.resources-intro{padding:65px 7vw 35px}.resources-categories{padding:20px 7vw 65px}.resources-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.resources-editorial-note{padding:58px 7vw}.resources-library{padding:65px 7vw}.resources-band{padding:65px 7vw}}
+    @media(max-width:600px){.resources-hero-copy{padding:48px 24px 34px}.resources-hero h1{font-size:clamp(3rem,14vw,4.5rem)}.resources-hero-image{min-height:285px}.resources-hero-note{margin-top:35px;font-size:.53rem}.resources-intro{grid-template-columns:1fr;gap:20px;padding:52px 24px 28px}.resources-categories{padding:18px 24px 55px}.resources-categories-head,.resources-library-head{display:block}.resources-categories-head>p,.resources-library-head p{margin-top:15px}.resources-category-grid{grid-template-columns:1fr}.resources-category{min-height:180px}.resources-editorial-note{grid-template-columns:1fr;gap:18px;padding:52px 24px}.resources-library{padding:55px 24px 62px}.resources-band{padding:55px 24px;align-items:flex-start;flex-direction:column;gap:22px}}
+    @media(prefers-reduced-motion:reduce){.resources-category{transition:none}.resources-category:hover{transform:none}}
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="p-header">
+  <a class="p-brand" href="index.html" aria-label="DOF Magazine home">DOF<span>.</span></a>
+  <nav class="p-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <details class="p-nav-group"><summary>Explore</summary><div class="p-submenu">
+      <a href="magazine.html">Magazine overview</a><a href="photo-stories.html">Photo Stories & Galleries</a><a href="interviews.html">Photographer Interviews</a><a href="tutorials.html">Tutorials & Tech Tips</a><a href="behind-the-image.html">Stories Behind the Images</a><a href="reviews.html">Equipment & Software Reviews</a><a href="photo-essays.html">Reports & Photo Essays</a><a href="opinion.html">Opinion & Debate</a>
+    </div></details>
+    <a href="learn.html">Learn</a>
+    <details class="p-nav-group"><summary>Community</summary><div class="p-submenu">
+      <a href="community.html">Community hub</a><a href="artists.html">Artists</a><a href="resources.html" aria-current="page">Resources & Events</a><a href="vip.html">Artist VIP</a>
+    </div></details>
+    <a href="market.html">Market</a>
+  </nav>
+  <div class="p-actions"><button class="p-button secondary p-install" data-install>Install app</button><a class="p-button" href="auth.html">Join DOF</a></div>
+</header>
+<nav class="resources-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="community.html">Community</a></li><li aria-current="page">Resources & Events</li></ol></nav>
+<main id="main" class="p-main resources-page editorial-hub topic-page" data-topic="Resources and Events">
+  <section class="resources-hero">
+    <div class="resources-hero-copy">
+      <span class="p-kicker">DOF / RESOURCES & EVENTS</span>
+      <h1>Find your next<br><em>point of view.</em></h1>
+      <p>Photography grows through discovery. Find exhibitions to experience, workshops to join, ideas to explore and opportunities to take your practice further.</p>
+      <div class="resources-hero-actions"><a class="p-button" href="#resource-categories">Explore the guide <span aria-hidden="true">↘</span></a><a class="resources-hero-link" href="#community-listings">Latest from DOF ↗</a></div>
+      <div class="resources-hero-note"><span>DISCOVER · PARTICIPATE · CONNECT</span><span>DOF / COMMUNITY GUIDE</span></div>
+    </div>
+    <div class="resources-hero-image"><img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1400&q=85" alt="Visitors attending a contemporary art and photography exhibition"><span class="resources-image-caption">MAKE ROOM FOR NEW PERSPECTIVES.</span></div>
+  </section>
+  <section class="resources-intro">
+    <div><span class="p-kicker">01 / OPEN THE DOOR</span><h2>More than a place<br><em>to look at pictures.</em></h2></div>
+    <p>From local gallery visits to international photography festivals, the right opportunity can shift the way you see and make images. Use this guide to discover places, people and experiences that keep creative curiosity moving.</p>
+  </section>
+  <section class="resources-categories" id="resource-categories">
+    <div class="resources-categories-head"><div><span class="p-kicker">02 / EXPLORE BY INTEREST</span><h2>A field guide for the curious.</h2></div><p>Explore six ways to connect with photography, visual culture and the wider creative community.</p></div>
+    <div class="resources-category-grid">
+      <a class="resources-category" href="#community-listings"><span class="number">01 / SEE IT</span><div><h3>Exhibitions & festivals</h3><p>Discover gallery shows, photo festivals, museum programmes and visual culture events.</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="resources-category" href="#community-listings"><span class="number">02 / TAKE PART</span><div><h3>Competitions & open calls</h3><p>Find opportunities to submit work, share a project and reach new audiences.</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="resources-category" href="#community-listings"><span class="number">03 / LEARN</span><div><h3>Workshops & courses</h3><p>Build skills through practical sessions, classes, mentorship and guided learning.</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="resources-category" href="#community-listings"><span class="number">04 / CONNECT</span><div><h3>Talks & conferences</h3><p>Meet the ideas, conversations and people shaping photography today.</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="resources-category" href="#community-listings"><span class="number">05 / READ</span><div><h3>Books & publications</h3><p>Explore photobooks, magazines, essays and references worth returning to.</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="resources-category" href="#community-listings"><span class="number">06 / GO FURTHER</span><div><h3>Grants & opportunities</h3><p>Look for residencies, funding, portfolio reviews and creative development.</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section class="resources-editorial-note"><h2>Stay curious.<br>Stay connected.</h2><p>Opportunities are most valuable when they are useful, current and accessible. DOF aims to share resources with clear descriptions so readers can understand what is offered, who it is for and where to find the original details.</p></section>
+  <section class="resources-library" id="community-listings">
+    <div class="resources-library-head"><div><span class="p-kicker">03 / THE DOF NOTICEBOARD</span><h2>Latest resources & stories</h2></div><p>Explore the latest items published by DOF. Listings and editorial features will appear here as they are reviewed and added to the collection.</p></div>
+    <p id="topic-status" role="status" aria-live="polite">Loading stories…</p>
+    <div id="topic-grid" class="journal-grid" aria-live="polite"></div>
+    <div class="topic-empty-note" id="topic-empty-note" hidden>There are no published stories in this section yet. Check back as DOF develops its editorial collection.</div>
+  </section>
+  <section class="resources-band"><div><span class="p-kicker">GOOD OPPORTUNITIES ARE MEANT TO BE SHARED</span><h2>Know something<br>we should feature?</h2><p>Send DOF an event, exhibition, workshop, publication or opportunity that could inspire the photography community.</p></div><a class="p-button" href="community.html#submissions">Submit a resource <span aria-hidden="true">↗</span></a></section>
+</main>
+<footer class="p-footer"><a href="index.html">DOF MAGAZINE</a><span>DEPTH OF FIELD · NIAGARA REGION</span><a href="community.html">COMMUNITY</a></footer>
+</body>
+</html>
