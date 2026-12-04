@@ -63,7 +63,20 @@
         internalHeader.insertAdjacentElement('afterend',nav);
       }
     }
-const installBtn=document.querySelector('[data-install]');
+// Keep internal-page navigation visible while scrolling, matching the homepage header.
+  const stickyStyle=make('style',{},document.head);
+  stickyStyle.textContent='.p-header{position:sticky;top:0;z-index:1000;background:var(--paper,#f3f4ed)}.p-header .p-submenu{z-index:1002}.p-footer,.site-footer{flex-wrap:wrap}.dof-secondary-footer{background:#102f3a;color:#d6e1dc;padding:19px 8vw;display:flex;justify-content:center;gap:clamp(15px,3vw,34px);flex-wrap:wrap;border-top:1px solid #ffffff20}.dof-secondary-footer a{font:700 9px var(--sans,Arial);letter-spacing:1px;color:#d6e1dc;text-transform:uppercase}.dof-secondary-footer a:hover{color:#b7d0b8}.dof-legal-line{flex:0 0 100%;width:100%;padding:16px 8vw;background:#081e25;color:#aebfba;text-align:center;font:9px/1.7 var(--sans,Arial);letter-spacing:.45px}@media(max-width:700px){.dof-secondary-footer{padding:18px 6vw;gap:14px 20px}.dof-legal-line{padding:14px 6vw}}';
+  // A consistent secondary navigation and shared copyright on every DOF page.
+  const footer=document.querySelector('.site-footer,.p-footer');
+  if(footer&&!document.querySelector('.dof-secondary-footer')){
+    const secondary=make('nav',{class:'dof-secondary-footer','aria-label':'Secondary navigation'},null);
+    [['Home','index.html'],['Magazine','magazine.html'],['Learn','learn.html'],['Community','community.html'],['Artists','artists.html'],['Resources','resources.html'],['Market','market.html'],['Contact','community.html#submissions']].forEach(([label,href])=>make('a',{href,text:label},secondary));
+    footer.parentNode.insertBefore(secondary,footer);
+  }
+  if(footer&&!footer.querySelector('.dof-legal-line')){
+    make('div',{class:'dof-legal-line',text:'© '+new Date().getFullYear()+' Julieth Elizabet Barreto & Rolando Camelo. All rights reserved.'},footer);
+  }
+  const installBtn=document.querySelector('[data-install]');
   let deferred=null;
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(installBtn)installBtn.hidden=false});
   if(installBtn)installBtn.addEventListener('click',async()=>{if(!deferred){alert('To install DOF, use your browser menu and choose “Install app” or “Add to Home Screen”.');return}deferred.prompt();await deferred.userChoice;deferred=null;installBtn.hidden=true});
@@ -154,8 +167,28 @@ const installBtn=document.querySelector('[data-install]');
   [['normal','Normal'],['large','Large / Grande'],['larger','Very large / Muy grande']].forEach(([v,t])=>{const b=make('button',{class:'dof-control',type:'button',text:t},sizeRow);b.addEventListener('click',()=>{state.size=v;apply()})});
   const options=make('fieldset',{},controls);make('legend',{text:'Display / Pantalla'},options);
   [['dark','Dark mode / Modo oscuro'],['contrast','High contrast / Alto contraste'],['spacing','More spacing / Mayor espaciado']].forEach(([k,t])=>{const lab=make('label',{},options);const cb=make('input',{type:'checkbox'},lab);cb.checked=state[k];make('span',{text:t},lab);cb.addEventListener('change',()=>{state[k]=cb.checked;apply()})});
+  const themeSaved=(()=>{try{return localStorage.getItem('dof-visual-theme')||'original'}catch(e){return 'original'}})();
+  const themes={
+    original:{ink:'#102f3a',blue:'#1b5361',green:'#477b64',sage:'#a8bda9',paper:'#f3f4ed',line:'rgba(16,47,58,.17)'},
+    antique:{ink:'#49382d',blue:'#725b45',green:'#8a7650',sage:'#c6b58c',paper:'#f1e8d7',line:'rgba(73,56,45,.2)'},
+    surrealist:{ink:'#241b3b',blue:'#315b72',green:'#a05b76',sage:'#d5b66d',paper:'#eee9f3',line:'rgba(36,27,59,.18)'},
+    impressionist:{ink:'#344b55',blue:'#6e9b9a',green:'#789b83',sage:'#e1b99e',paper:'#f3eee5',line:'rgba(52,75,85,.17)'}
+  };
+  function applyTheme(value){
+    const palette=themes[value]||themes.original;
+    const root=document.documentElement;
+    Object.entries(palette).forEach(([key,color])=>root.style.setProperty('--'+key,color));
+    try{localStorage.setItem('dof-visual-theme',value)}catch(e){}
+  }
+  const themeSet=make('fieldset',{},controls);make('legend',{text:'Visual mood / Estilo visual'},themeSet);
+  make('p',{text:'Choose a colour atmosphere inspired by art movements. Your selection stays on this device.'},themeSet);
+  const themeSelect=make('select',{'aria-label':'Choose visual theme'},themeSet);
+  [['original','DOF original / Modern'],['antique','Antique / Clásico'],['surrealist','Surrealist / Surrealista'],['impressionist','Impressionist / Impresionista']].forEach(([value,label])=>make('option',{value,text:label},themeSelect));
+  themeSelect.value=themes[themeSaved]?themeSaved:'original';
+  applyTheme(themeSelect.value);
+  themeSelect.addEventListener('change',()=>applyTheme(themeSelect.value));
   const lang=make('label',{},controls);make('span',{text:'Panel and chat language / Idioma del panel y chat: '},lang);const select=make('select',{},lang);[['en','English'],['es','Español']].forEach(([v,t])=>make('option',{value:v,text:t},select));select.value=state.language;select.addEventListener('change',()=>{state.language=select.value;apply();renderWelcome()});
-  const reset=make('button',{class:'dof-control',type:'button',text:'Reset preferences / Restablecer preferencias'},controls);reset.addEventListener('click',()=>{Object.assign(state,{size:'normal',dark:false,contrast:false,spacing:false,language:'en'});select.value='en';controls.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);apply()});
+  const reset=make('button',{class:'dof-control',type:'button',text:'Reset preferences / Restablecer preferencias'},controls);reset.addEventListener('click',()=>{Object.assign(state,{size:'normal',dark:false,contrast:false,spacing:false,language:'en'});select.value='en';themeSelect.value='original';applyTheme('original');controls.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);apply()});
   // Blind and low-vision support: browser text-to-speech controls and a skip link.
   const skip=make('a',{class:'dof-skip-link',href:'#main',text:state.language==='es'?'Saltar al contenido principal':'Skip to main content'},document.body);
   const mainTarget=document.querySelector('main, [role="main"], article');
