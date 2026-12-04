@@ -1,2 +1,136 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102f3a"><meta name="description" content="Photography is always evolving. Read informed reflections and join conversations about the questions shaping visual culture."><title>Opinion and Debate | DOF Magazine</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="images/dof-icon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="platform.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="platform.js" defer></script><script src="topic-page.js" defer></script></head><body><a class="skip-link" href="#main">Skip to content</a><header class="p-header"><a class="p-brand" href="index.html">DOF<span>.</span></a><nav class="p-nav" aria-label="Main navigation"><a href="index.html">Home</a><details class="p-nav-group"><summary>Explore</summary><div class="p-submenu"><a href="magazine.html">Magazine overview</a><a href="photo-stories.html">Photo Stories & Galleries</a><a href="interviews.html">Photographer Interviews</a><a href="tutorials.html">Tutorials & Tech Tips</a><a href="behind-the-image.html">Stories Behind the Images</a><a href="reviews.html">Equipment & Software Reviews</a><a href="photo-essays.html">Reports & Photo Essays</a><a href="opinion.html">Opinion & Debate</a></div></details><a href="learn.html">Learn</a><details class="p-nav-group"><summary>Community</summary><div class="p-submenu"><a href="community.html">Community hub</a><a href="artists.html">Artists</a><a href="resources.html">Resources & Events</a><a href="vip.html">Artist VIP</a></div></details><a href="market.html">Market</a></nav><div class="p-actions"><button class="p-button secondary p-install" data-install>Install app</button><a class="p-button" href="auth.html">Join DOF</a></div></header><main id="main" class="p-main editorial-hub topic-page" data-topic="Opinion and Debate"><section class="p-hero"><span class="p-kicker">DOF / OPINION AND DEBATE</span><h1>Different<br>Points of View</h1><p>Photography is always evolving. Read informed reflections and join conversations about the questions shaping visual culture.</p><span class="topic-subtitle">Ideas, analysis and constructive debate from the photographic community.</span></section><section class="p-wrap"><div class="hub-intro"><div><span class="p-kicker">EXPLORE THE TOPIC</span><h2 class="p-heading">Ideas, images<br><em>and perspectives.</em></h2></div><p class="p-intro">Ideas, analysis and constructive debate from the photographic community. New editorial features will appear here as they are reviewed and published by DOF.</p></div><p id="topic-status" class="p-note" role="status" aria-live="polite">Loading stories…</p><div id="topic-grid" class="journal-grid" aria-live="polite"></div><div class="topic-empty-note" id="topic-empty-note" hidden>There are no published stories in this section yet. Check back as DOF develops its editorial collection.</div></section><section class="p-band"><div><h2>Have a story for this section?</h2><p>DOF welcomes pitches from photographers, writers, educators and visual storytellers.</p></div><a class="p-button" href="community.html#submissions">Submit an idea ↗</a></section></main><footer class="p-footer"><a href="index.html">DOF MAGAZINE</a><span>DEPTH OF FIELD · NIAGARA REGION</span><a href="community.html">COMMUNITY</a></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102f3a">
+  <meta name="description" content="Thoughtful perspectives and constructive debate on photography, visual culture, journalism, technology and ethics.">
+  <title>Opinion & Debate | DOF Magazine</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="images/dof-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="platform.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="platform.js" defer></script>
+  <script src="topic-page.js" defer></script>
+  <style>
+    .opinion-page{--op-paper:#f4f5f0;--op-ink:#172f35;--op-muted:#657779;background:var(--op-paper);color:var(--op-ink)}
+    .opinion-page .p-wrap{max-width:1440px;margin:0 auto}
+    .op-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:20px 0 8px;font-size:10px;font-weight:600;letter-spacing:.04em;color:var(--op-muted)}
+    .op-breadcrumb a:hover{color:#718b7d;text-decoration:underline;text-underline-offset:3px}
+    .op-breadcrumb [aria-current]{color:var(--op-ink)}
+    .op-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);gap:clamp(35px,7vw,100px);align-items:center;padding:55px 0 80px}
+    .op-eyebrow,.op-label{font-size:9px;letter-spacing:.18em;font-weight:700;color:#71877d}
+    .op-hero h1{font:500 clamp(3.7rem,8vw,7.6rem)/.94 'Playfair Display',Georgia,serif;letter-spacing:-.06em;margin:22px 0 25px}
+    .op-hero h1 em{color:#789080;font-weight:500}
+    .op-lead{max-width:620px;font-size:14px;line-height:1.95;color:#53676a}
+    .op-meta{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:32px;padding-top:18px;border-top:1px solid #d7e0db;color:#758782;font-size:8px;letter-spacing:.14em;font-weight:700}
+    .op-visual{position:relative;min-height:470px;background:#dce5df;overflow:hidden}
+    .op-visual img{display:block;width:100%;height:100%;min-height:470px;object-fit:cover;filter:saturate(.72)}
+    .op-visual-caption{position:absolute;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;gap:12px;color:#fff;font-size:8px;letter-spacing:.15em;text-shadow:0 1px 8px #000}
+    .op-intro{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:end;padding:65px 0 38px;border-top:1px solid #d7e0db}
+    .op-intro h2,.op-library-head h2{font:500 clamp(2.2rem,4.5vw,3.8rem)/1.06 'Playfair Display',Georgia,serif;letter-spacing:-.04em;margin:13px 0 0}
+    .op-intro h2 em,.op-library-head h2 em{color:#718b7d;font-weight:500}
+    .op-intro>p,.op-library-head>p{font-size:12px;line-height:1.95;color:var(--op-muted);max-width:570px;margin:0 0 5px}
+    .op-themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:22px 0 82px}
+    .op-theme{min-height:190px;background:#fff;border:1px solid #e2e9e3;padding:24px 22px;display:flex;flex-direction:column}
+    .op-theme .number{font-size:8px;letter-spacing:.15em;font-weight:700;color:#81978b}
+    .op-theme h3{font:500 24px/1.15 'Playfair Display',Georgia,serif;margin:27px 0 10px}
+    .op-theme p{font-size:10px;line-height:1.8;color:#6c7b7b;margin:0;max-width:340px}
+    .op-standards{display:grid;grid-template-columns:.9fr 1.1fr;gap:8vw;align-items:center;background:#17363b;color:#fff;padding:clamp(36px,6vw,80px) clamp(28px,8vw,110px);margin:0 0 82px}
+    .op-standards h2{font:500 clamp(2.2rem,4vw,3.5rem)/1.08 'Playfair Display',Georgia,serif;margin:14px 0 0}
+    .op-standards h2 em{color:#b6cbb5;font-weight:500}
+    .op-standards>div:last-child p{font-size:12px;line-height:1.95;color:#d1ded8;margin:0 0 14px}
+    .op-standards>div:last-child p:last-child{margin-bottom:0}
+    .op-library{padding:0 0 86px}
+    .op-library-head{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:end;border-bottom:1px solid #d7e0db;padding-bottom:28px}
+    .op-library .p-note{margin:25px 0 14px}
+    .op-library .journal-grid{margin-top:24px}
+    .op-library .topic-empty-note{padding:28px;background:#fff;border:1px solid #e2e9e3;color:#687a7c;font-size:12px;line-height:1.8}
+    .op-cta{display:flex;justify-content:space-between;align-items:center;gap:30px;background:#e5ece4;padding:clamp(30px,5vw,58px);margin:0 0 65px}
+    .op-cta h2{font:500 clamp(1.9rem,3.5vw,2.9rem)/1.12 'Playfair Display',Georgia,serif;margin:0 0 10px}
+    .op-cta p{font-size:12px;line-height:1.8;color:#5e7373;max-width:610px;margin:0}
+    .op-cta .p-button{white-space:nowrap;flex-shrink:0}
+    @media(max-width:850px){.op-themes{grid-template-columns:repeat(2,minmax(0,1fr))}.op-theme{min-height:175px}}
+    @media(max-width:760px){.opinion-page .p-wrap{padding-left:7vw;padding-right:7vw}.op-hero{grid-template-columns:1fr;gap:32px;padding:42px 0 58px}.op-hero h1{font-size:clamp(3.5rem,15vw,5.8rem)}.op-visual,.op-visual img{min-height:320px;max-height:430px}.op-intro,.op-library-head{grid-template-columns:1fr;gap:18px;padding-top:55px}.op-standards{grid-template-columns:1fr;gap:24px;margin-bottom:60px}.op-cta{display:block}.op-cta .p-button{display:inline-flex;margin-top:22px}.op-breadcrumb{font-size:9px;gap:7px}}
+    @media(max-width:480px){.op-themes{grid-template-columns:1fr;padding-bottom:60px}.op-theme{min-height:0}.op-theme h3{margin-top:17px}.op-visual,.op-visual img{min-height:280px}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="p-header">
+    <a class="p-brand" href="index.html" aria-label="DOF Magazine home">DOF<span>.</span></a>
+    <nav class="p-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <details class="p-nav-group"><summary>Explore</summary><div class="p-submenu">
+        <a href="magazine.html">Magazine overview</a>
+        <a href="photo-stories.html">Photo Stories & Galleries</a>
+        <a href="interviews.html">Photographer Interviews</a>
+        <a href="tutorials.html">Tutorials & Tech Tips</a>
+        <a href="behind-the-image.html">Stories Behind the Images</a>
+        <a href="reviews.html">Equipment & Software Reviews</a>
+        <a href="photo-essays.html">Reports & Photo Essays</a>
+        <a href="opinion.html" aria-current="page">Opinion & Debate</a>
+      </div></details>
+      <a href="learn.html">Learn</a>
+      <details class="p-nav-group"><summary>Community</summary><div class="p-submenu">
+        <a href="community.html">Community hub</a><a href="artists.html">Artists</a><a href="resources.html">Resources & Events</a><a href="vip.html">Artist VIP</a>
+      </div></details>
+      <a href="market.html">Market</a>
+    </nav>
+    <div class="p-actions"><button class="p-button secondary p-install" data-install>Install app</button><a class="p-button" href="auth.html">Join DOF</a></div>
+  </header>
+  <main id="main" class="p-main editorial-hub topic-page opinion-page" data-topic="Opinion and Debate">
+    <div class="p-wrap">
+      <nav class="op-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a><span aria-hidden="true">/</span><a href="magazine.html">Explore</a><span aria-hidden="true">/</span><span aria-current="page">Opinion & Debate</span>
+      </nav>
+      <section class="op-hero">
+        <div>
+          <span class="op-eyebrow">DOF MAGAZINE · IDEAS IN FOCUS</span>
+          <h1>Look beyond.<br><em>Question more.</em></h1>
+          <p class="op-lead">Photography does more than show us the world. It shapes what we notice, what we remember and how we understand one another. This is a space for informed perspectives, open questions and thoughtful disagreement.</p>
+          <div class="op-meta"><span>VISUAL CULTURE</span><span>ETHICS & TECHNOLOGY</span><span>OPEN CONVERSATION</span></div>
+        </div>
+        <div class="op-visual">
+          <img src="https://images.unsplash.com/photo-1455390582262-044cdead802a?auto=format&fit=crop&w=1500&q=85" alt="Notebook and pen on a desk, ready for reflection and writing">
+          <div class="op-visual-caption"><span>IDEAS · PERSPECTIVES · DISCUSSION</span><span>DOF / FORUM</span></div>
+        </div>
+      </section>
+      <section class="op-intro">
+        <div><span class="op-label">A SPACE FOR PERSPECTIVE</span><h2>Strong opinions.<br><em>Thoughtful exchange.</em></h2></div>
+        <p>We welcome arguments supported by experience, research and clear reasoning. Contributors may challenge familiar ideas, explore emerging practices or offer a different reading of visual culture. The aim is not agreement at all costs, but a better-informed conversation.</p>
+      </section>
+      <section class="op-themes" aria-label="Debate topics">
+        <article class="op-theme"><span class="number">01 / THE IMAGE</span><h3>Photography & truth</h3><p>Authenticity, manipulation, documentary practice and the meaning of a photograph.</p></article>
+        <article class="op-theme"><span class="number">02 / NEW TOOLS</span><h3>AI & technology</h3><p>Generative AI, editing tools, authorship and the changing creative process.</p></article>
+        <article class="op-theme"><span class="number">03 / RESPONSIBILITY</span><h3>Ethics & representation</h3><p>Consent, privacy, dignity, visual stereotypes and the photographer's responsibility.</p></article>
+        <article class="op-theme"><span class="number">04 / THE INDUSTRY</span><h3>Work & profession</h3><p>Copyright, fair pay, education, access and the future of photographic work.</p></article>
+        <article class="op-theme"><span class="number">05 / CULTURE</span><h3>Media & society</h3><p>Photojournalism, social platforms, public trust and images in everyday life.</p></article>
+        <article class="op-theme"><span class="number">06 / CREATIVE VOICES</span><h3>Art & interpretation</h3><p>Style, visual language, criticism and the many ways images can be understood.</p></article>
+      </section>
+      <section class="op-standards">
+        <div><span class="op-eyebrow">THE DOF CONVERSATION</span><h2>Disagree with care.<br><em>Discuss with purpose.</em></h2></div>
+        <div><p>Different viewpoints make a community stronger when they are expressed with respect. We value evidence, transparency and constructive criticism. Personal attacks, harassment and discriminatory language have no place in a useful debate.</p><p>Opinion pieces represent their authors' perspectives. Factual claims should be supportable, conflicts of interest should be disclosed and corrections should be made when errors are identified.</p></div>
+      </section>
+      <section class="op-library" aria-labelledby="op-library-title">
+        <div class="op-library-head">
+          <div><span class="op-label">FROM THE DOF JOURNAL</span><h2>Perspectives & debates<br><em>to think about.</em></h2></div>
+          <p>Explore published opinion pieces and conversations from the DOF community. New contributions will appear here as they are reviewed and published.</p>
+        </div>
+        <p id="topic-status" class="p-note" role="status" aria-live="polite">Loading opinion stories…</p>
+        <div id="topic-grid" class="journal-grid" aria-live="polite"></div>
+        <div class="topic-empty-note" id="topic-empty-note" hidden>There are no published opinion pieces in this section yet. Check back soon for new perspectives and conversations.</div>
+      </section>
+      <section class="op-cta">
+        <div><h2>Have a perspective to share?</h2><p>Pitch an opinion piece, a response or a question you believe the photography community should discuss. Make your case clearly and help move the conversation forward.</p></div>
+        <a class="p-button" href="community.html#submissions">Submit an opinion ↗</a>
+      </section>
+    </div>
+  </main>
+  <footer class="p-footer"><a href="index.html">DOF MAGAZINE</a><span>DEPTH OF FIELD · NIAGARA REGION</span><a href="community.html">COMMUNITY</a></footer>
+</body>
+</html>
