@@ -57,13 +57,19 @@ h1{font:600 19px/1.2 Georgia,serif;margin:7px 0 5px}
   launcher.addEventListener('click',()=>{const opening=dock.hidden;dock.hidden=!opening;launcher.setAttribute('aria-expanded',String(opening));launcher.textContent=opening?'× CLOSE SOUND':'♫ MOOD & SOUND';});
   const volume = document.getElementById('volume');
   const moodButtons = [...document.querySelectorAll('[data-mood]')];
+  let savedMood = 'calm';
+  try {
+    savedMood = localStorage.getItem('dof-mood-choice') || 'calm';
+    const savedVolume = localStorage.getItem('dof-mood-volume');
+    if (savedVolume !== null) volume.value = String(Math.max(0, Math.min(100, Number(savedVolume))));
+  } catch (error) { /* Storage may be unavailable; use session defaults. */ }
   const presets = {
     calm: { notes:[130.81,196,261.63], filter:520, wave:'sine', beat:0.09 },
     creative: { notes:[146.83,220,293.66], filter:900, wave:'triangle', beat:0.13 },
     dreamy: { notes:[110,164.81,246.94], filter:430, wave:'sine', beat:0.07 },
     vintage: { notes:[174.61,220,261.63], filter:680, wave:'triangle', beat:0.11 }
   };
-  let ctx=null, master=null, voices=[], current='calm', playing=false;
+  let ctx=null, master=null, voices=[], current=presets[savedMood] ? savedMood : 'calm', playing=false;
 
   function makeSound(){
     if(ctx) return;
@@ -100,8 +106,9 @@ h1{font:600 19px/1.2 Georgia,serif;margin:7px 0 5px}
     });
   }
   function setMood(name){
-    current=name;
-    moodButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mood===name)));
+    current=presets[name] ? name : 'calm';
+    try { localStorage.setItem('dof-mood-choice', current); } catch (error) { /* Keep working without storage. */ }
+    moodButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mood===current)));
     if(ctx) buildVoices();
     if(playing) state.textContent='Playing · '+name;
   }
@@ -121,8 +128,10 @@ h1{font:600 19px/1.2 Georgia,serif;margin:7px 0 5px}
   }
   toggle.addEventListener('click',()=>playing?pause():play());
   volume.addEventListener('input',()=>{
+    try { localStorage.setItem('dof-mood-volume', volume.value); } catch (error) { /* Keep working without storage. */ }
     if(ctx&&playing) master.gain.setTargetAtTime(Number(volume.value)/100*0.24,ctx.currentTime,0.15);
   });
+  setMood(current);
   moodButtons.forEach(button=>button.addEventListener('click',()=>setMood(button.dataset.mood)));
   function tick(){
     const seconds=Math.floor((Date.now()-started)/1000);
