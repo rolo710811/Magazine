@@ -1,2 +1,93 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102f3a"><meta name="description" content="Every photograph has a story. Explore the context, decisions, experiences and unexpected moments behind meaningful images."><title>Stories Behind the Images | DOF Magazine</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="images/dof-icon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="platform.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="platform.js" defer></script><script src="topic-page.js" defer></script></head><body><a class="skip-link" href="#main">Skip to content</a><header class="p-header"><a class="p-brand" href="index.html">DOF<span>.</span></a><nav class="p-nav" aria-label="Main navigation"><a href="index.html">Home</a><details class="p-nav-group"><summary>Explore</summary><div class="p-submenu"><a href="magazine.html">Magazine overview</a><a href="photo-stories.html">Photo Stories & Galleries</a><a href="interviews.html">Photographer Interviews</a><a href="tutorials.html">Tutorials & Tech Tips</a><a href="behind-the-image.html">Stories Behind the Images</a><a href="reviews.html">Equipment & Software Reviews</a><a href="photo-essays.html">Reports & Photo Essays</a><a href="opinion.html">Opinion & Debate</a></div></details><a href="learn.html">Learn</a><details class="p-nav-group"><summary>Community</summary><div class="p-submenu"><a href="community.html">Community hub</a><a href="artists.html">Artists</a><a href="resources.html">Resources & Events</a><a href="vip.html">Artist VIP</a></div></details><a href="market.html">Market</a></nav><div class="p-actions"><button class="p-button secondary p-install" data-install>Install app</button><a class="p-button" href="auth.html">Join DOF</a></div></header><main id="main" class="p-main editorial-hub topic-page" data-topic="Stories Behind the Images"><section class="p-hero"><span class="p-kicker">DOF / STORIES BEHIND THE IMAGES</span><h1>Beyond<br>the Frame</h1><p>Every photograph has a story. Explore the context, decisions, experiences and unexpected moments behind meaningful images.</p><span class="topic-subtitle">Discover the process, intention and circumstances behind the photograph.</span></section><section class="p-wrap"><div class="hub-intro"><div><span class="p-kicker">EXPLORE THE TOPIC</span><h2 class="p-heading">Ideas, images<br><em>and perspectives.</em></h2></div><p class="p-intro">Discover the process, intention and circumstances behind the photograph. New editorial features will appear here as they are reviewed and published by DOF.</p></div><p id="topic-status" class="p-note" role="status" aria-live="polite">Loading stories…</p><div id="topic-grid" class="journal-grid" aria-live="polite"></div><div class="topic-empty-note" id="topic-empty-note" hidden>There are no published stories in this section yet. Check back as DOF develops its editorial collection.</div></section><section class="p-band"><div><h2>Have a story for this section?</h2><p>DOF welcomes pitches from photographers, writers, educators and visual storytellers.</p></div><a class="p-button" href="community.html#submissions">Submit an idea ↗</a></section></main><footer class="p-footer"><a href="index.html">DOF MAGAZINE</a><span>DEPTH OF FIELD · NIAGARA REGION</span><a href="community.html">COMMUNITY</a></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102f3a">
+  <meta name="description" content="Go beyond the frame. Discover the stories, decisions, people and moments behind meaningful photographs.">
+  <title>Stories Behind the Images | DOF Magazine</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="images/dof-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="platform.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="platform.js" defer></script>
+  <script src="topic-page.js" defer></script>
+  <style>
+    .behind-page{--ink:#172d32;--muted:#657477;--line:#dce4e1;--paper:#f5f6f2;color:var(--ink)}
+    .behind-page .p-breadcrumb{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding:22px 0 8px;font:600 .78rem 'DM Sans',sans-serif;letter-spacing:.04em;color:var(--muted)}
+    .behind-page .p-breadcrumb a{color:inherit;text-decoration:none}
+    .behind-page .p-breadcrumb a:hover{text-decoration:underline;color:var(--ink)}
+    .behind-page .p-breadcrumb [aria-current]{color:var(--ink)}
+    .behind-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);gap:clamp(28px,6vw,90px);align-items:end;padding:54px 0 76px;border-bottom:1px solid var(--line)}
+    .behind-hero .eyebrow,.behind-label{font:700 .72rem 'DM Sans',sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#637b77}
+    .behind-hero h1{font:500 clamp(3.5rem,8vw,7.4rem)/.98 'Playfair Display',serif;letter-spacing:-.055em;margin:22px 0 25px;max-width:850px}
+    .behind-hero h1 em{color:#66817a;font-weight:500}
+    .behind-hero .lead{font:400 clamp(1.05rem,1.5vw,1.28rem)/1.75 'DM Sans',sans-serif;color:#526366;max-width:690px;margin:0}
+    .behind-aside{border-left:2px solid #a9bbb3;padding:8px 0 8px 24px;margin-bottom:5px}
+    .behind-aside strong{display:block;font:500 1.35rem/1.35 'Playfair Display',serif;margin-bottom:10px}
+    .behind-aside p{font:400 .94rem/1.7 'DM Sans',sans-serif;color:var(--muted);margin:0}
+    .behind-content{padding:66px 0 78px}
+    .behind-section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:28px}
+    .behind-section-head h2{font:500 clamp(2rem,4vw,3.35rem)/1.1 'Playfair Display',serif;letter-spacing:-.035em;margin:10px 0 0}
+    .behind-section-head p{max-width:410px;color:var(--muted);font:400 .94rem/1.7 'DM Sans',sans-serif;margin:0}
+    .behind-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:36px 0 74px}
+    .behind-card{background:var(--paper);padding:28px;min-height:210px;border:1px solid #e8ece8}
+    .behind-card .number{font:600 .75rem 'DM Sans',sans-serif;color:#7a9289;letter-spacing:.12em}
+    .behind-card h3{font:500 1.5rem/1.2 'Playfair Display',serif;margin:24px 0 10px}
+    .behind-card p{font:400 .9rem/1.7 'DM Sans',sans-serif;color:var(--muted);margin:0}
+    .behind-stories{border-top:1px solid var(--line);padding-top:42px}
+    .behind-stories .journal-grid{margin-top:28px}
+    .behind-stories .topic-empty-note{padding:30px;background:var(--paper);color:var(--muted);font:400 .95rem/1.7 'DM Sans',sans-serif}
+    .behind-cta{background:#17363b;color:#fff;padding:clamp(30px,5vw,58px);display:flex;justify-content:space-between;align-items:center;gap:28px;margin:0 0 70px}
+    .behind-cta h2{font:500 clamp(1.8rem,3vw,2.8rem)/1.15 'Playfair Display',serif;margin:0 0 10px}
+    .behind-cta p{font:400 .94rem/1.7 'DM Sans',sans-serif;color:#d2ded9;max-width:590px;margin:0}
+    .behind-cta .p-button{white-space:nowrap;background:#fff;color:#17363b;border-color:#fff}
+    @media(max-width:760px){.behind-hero{grid-template-columns:1fr;padding:42px 0 50px;gap:30px}.behind-hero h1{font-size:clamp(3.2rem,16vw,5.5rem)}.behind-aside{max-width:520px}.behind-section-head{display:block}.behind-section-head p{margin-top:15px}.behind-grid{grid-template-columns:1fr;gap:12px;margin-bottom:55px}.behind-card{min-height:0}.behind-cta{display:block}.behind-cta .p-button{display:inline-flex;margin-top:22px}.behind-page .p-breadcrumb{font-size:.72rem}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="p-header">
+    <a class="p-brand" href="index.html" aria-label="DOF Magazine home">DOF<span>.</span></a>
+    <nav class="p-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <details class="p-nav-group"><summary>Explore</summary><div class="p-submenu">
+        <a href="magazine.html">Magazine overview</a><a href="photo-stories.html">Photo Stories & Galleries</a><a href="interviews.html">Photographer Interviews</a><a href="tutorials.html">Tutorials & Tech Tips</a><a href="behind-the-image.html" aria-current="page">Stories Behind the Images</a><a href="reviews.html">Equipment & Software Reviews</a><a href="photo-essays.html">Reports & Photo Essays</a><a href="opinion.html">Opinion & Debate</a>
+      </div></details>
+      <a href="learn.html">Learn</a>
+      <details class="p-nav-group"><summary>Community</summary><div class="p-submenu"><a href="community.html">Community hub</a><a href="artists.html">Artists</a><a href="resources.html">Resources & Events</a><a href="vip.html">Artist VIP</a></div></details>
+      <a href="market.html">Market</a>
+    </nav>
+    <div class="p-actions"><button class="p-button secondary p-install" data-install>Install app</button><a class="p-button" href="auth.html">Join DOF</a></div>
+  </header>
+  <main id="main" class="p-main editorial-hub topic-page behind-page" data-topic="Stories Behind the Images">
+    <div class="p-wrap">
+      <nav class="p-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="magazine.html">Explore</a><span aria-hidden="true">/</span><span aria-current="page">Stories Behind the Images</span></nav>
+      <section class="behind-hero">
+        <div><span class="eyebrow">DOF MAGAZINE · THE STORY WITHIN THE FRAME</span><h1>Beyond<br><em>the frame.</em></h1><p class="lead">A photograph captures a moment. The story behind it reveals why that moment matters. Discover the people, choices, places and unexpected events that shape powerful images.</p></div>
+        <aside class="behind-aside"><strong>Look closer. Ask more. See differently.</strong><p>Go behind the finished photograph and into the photographer’s process: the intention, the challenge, the connection and the moment of discovery.</p></aside>
+      </section>
+      <section class="behind-content">
+        <div class="behind-section-head"><div><span class="behind-label">A CLOSER LOOK</span><h2>Every image has<br>more than one story.</h2></div><p>We explore photography as both an image and an experience. These features invite readers to understand what happened before the shutter, what the photographer noticed, and what the final frame cannot show on its own.</p></div>
+        <div class="behind-grid">
+          <article class="behind-card"><span class="number">01 / THE MOMENT</span><h3>What happened?</h3><p>The circumstances, encounters and unexpected details that led to the photograph.</p></article>
+          <article class="behind-card"><span class="number">02 / THE PROCESS</span><h3>How was it made?</h3><p>The creative decisions, technical choices and visual instincts behind the final image.</p></article>
+          <article class="behind-card"><span class="number">03 / THE MEANING</span><h3>Why does it matter?</h3><p>The personal, cultural or documentary context that gives a photograph its deeper meaning.</p></article>
+        </div>
+        <section class="behind-stories" aria-labelledby="published-stories-title">
+          <div class="behind-section-head"><div><span class="behind-label">FROM THE DOF JOURNAL</span><h2 id="published-stories-title">Stories behind the images</h2></div><p>Read the latest published features from photographers and visual storytellers.</p></div>
+          <p id="topic-status" class="p-note" role="status" aria-live="polite">Loading stories…</p>
+          <div id="topic-grid" class="journal-grid" aria-live="polite"></div>
+          <div class="topic-empty-note" id="topic-empty-note" hidden>Our first behind-the-image feature is on its way. Check back soon for stories from photographers and visual storytellers.</div>
+        </section>
+      </section>
+      <section class="behind-cta"><div><h2>There is a story behind your image.</h2><p>Share the idea, experience or unexpected moment that shaped your photograph. DOF welcomes thoughtful pitches from photographers, writers, educators and visual storytellers.</p></div><a class="p-button" href="community.html#submissions">Submit your story ↗</a></section>
+    </div>
+  </main>
+  <footer class="p-footer"><a href="index.html">DOF MAGAZINE</a><span>DEPTH OF FIELD · NIAGARA REGION</span><a href="community.html">COMMUNITY</a></footer>
+</body>
+</html>
