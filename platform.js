@@ -187,6 +187,53 @@
   themeSelect.value=themes[themeSaved]?themeSaved:'original';
   applyTheme(themeSelect.value);
   themeSelect.addEventListener('change',()=>applyTheme(themeSelect.value));
+  // DOF Experience: one floating home for ambient music and visual themes.
+  const experienceBtn=make('button',{class:'dof-float dof-experience-launch',type:'button','aria-expanded':'false','aria-controls':'dof-experience-panel',text:'Your DOF Experience'},document.body);
+  const experience=make('section',{class:'dof-panel dof-experience-panel',id:'dof-experience-panel',hidden:'','aria-label':'Your DOF Experience'},document.body);
+  const experienceClose=make('button',{class:'dof-close',type:'button','aria-label':'Close experience menu',text:'×'},experience);
+  make('h2',{text:'Your DOF Experience'},experience);
+  make('p',{text:'Set the atmosphere for your visit. Music is always optional and starts only when you press play.'},experience);
+  const experienceControls=make('div',{class:'dof-experience-controls'},experience);
+  // Keep the existing palette selector, but place it inside this combined experience menu.
+  experienceControls.appendChild(themeSet);
+  const musicSet=make('fieldset',{},experienceControls);
+  make('legend',{text:'Ambient music / Música ambiental'},musicSet);
+  make('p',{text:'Choose a mood. The track will not start until you press Play.'},musicSet);
+  const moodSelect=make('select',{'aria-label':'Choose ambient music mood'},musicSet);
+  [['','Select a mood / Elige un ambiente'],['forest','Calm · Forest atmosphere / Calma · Bosque'],['jazz','Creative · Smooth jazz / Creatividad · Jazz'],['latin','Vibrant · Latin rhythm / Energía · Ritmo latino'],['vastness','Dreamy · Open spaces / Inspiración · Espacios abiertos']].forEach(([value,label])=>make('option',{value,text:label},moodSelect));
+  const audio=make('audio',{preload:'none'},experience);
+  audio.loop=true;
+  const musicActions=make('div',{class:'dof-row'},musicSet);
+  const playBtn=make('button',{class:'dof-control',type:'button',text:'Play / Reproducir'},musicActions);
+  const pauseBtn=make('button',{class:'dof-control',type:'button',text:'Pause / Pausar'},musicActions);
+  const volumeLabel=make('label',{},musicSet);
+  make('span',{text:'Volume / Volumen'},volumeLabel);
+  const volume=make('input',{type:'range',min:'0',max:'1',step:'0.05','aria-label':'Music volume'},volumeLabel);
+  const savedExperience=(()=>{try{return JSON.parse(localStorage.getItem('dof-experience')||'{}')}catch(e){return {}}})();
+  moodSelect.value=['forest','jazz','latin','vastness'].includes(savedExperience.mood)?savedExperience.mood:'';
+  volume.value=Number.isFinite(savedExperience.volume)?String(savedExperience.volume):'0.25';
+  audio.volume=Number(volume.value);
+  const tracks={
+    forest:'./public/music/mixkit-forest-mist-whispers-148.mp3',
+    latin:'./public/music/mixkit-latin-lovers-39.mp3',
+    jazz:'./public/music/mixkit-smooth-like-jazz-24.mp3',
+    vastness:'./public/music/mixkit-vastness-184.mp3'
+  };
+  const musicStatus=make('p',{class:'dof-music-status','aria-live':'polite',text:'Music is off / Música apagada'},musicSet);
+  function saveExperience(){try{localStorage.setItem('dof-experience',JSON.stringify({mood:moodSelect.value,volume:Number(volume.value)}))}catch(e){}}
+  function chooseTrack(){const key=moodSelect.value;if(!key){audio.pause();audio.removeAttribute('src');musicStatus.textContent='Choose a mood first / Elige primero un ambiente';return}audio.src=tracks[key];audio.load();musicStatus.textContent='Ready to play / Lista para reproducir';saveExperience()}
+  if(moodSelect.value)chooseTrack();
+  moodSelect.addEventListener('change',()=>{audio.pause();chooseTrack()});
+  volume.addEventListener('input',()=>{audio.volume=Number(volume.value);saveExperience()});
+  playBtn.addEventListener('click',async()=>{if(!moodSelect.value){musicStatus.textContent='Choose a mood first / Elige primero un ambiente';return}if(!audio.src)chooseTrack();try{await audio.play();musicStatus.textContent='Playing / Reproduciendo'}catch(e){musicStatus.textContent='Playback could not start. Press Play again / No se pudo iniciar. Presiona Reproducir otra vez'}});
+  pauseBtn.addEventListener('click',()=>{audio.pause();musicStatus.textContent='Paused / En pausa'});
+  audio.addEventListener('error',()=>{musicStatus.textContent='This track could not be loaded / No se pudo cargar esta pista'});
+  experienceBtn.addEventListener('click',()=>{const open=experience.hidden;experience.hidden=!open;experienceBtn.setAttribute('aria-expanded',String(open));if(open){access.hidden=true;accessBtn.setAttribute('aria-expanded','false');chat.hidden=true;chatBtn?.setAttribute('aria-expanded','false');experienceClose.focus()}});
+  experienceClose.addEventListener('click',()=>{experience.hidden=true;experienceBtn.setAttribute('aria-expanded','false');experienceBtn.focus()});
+  const experienceStyle=document.createElement('style');
+  experienceStyle.textContent='.dof-experience-launch{left:50%;bottom:78px;transform:translateX(-50%);background:#8a7650;white-space:nowrap}.dof-experience-launch:hover{transform:translate(-50%,-2px)}.dof-experience-panel{left:50%;bottom:136px;transform:translateX(-50%);width:min(440px,calc(100vw - 36px))}.dof-experience-controls{display:grid;gap:13px}.dof-experience-controls fieldset{min-width:0;border:1px solid #dce5dd;border-radius:13px;padding:13px;background:#fafbf8}.dof-experience-controls legend{padding:0 5px;color:#315d52;font-size:11px;font-weight:700}.dof-experience-controls p{font-size:11px;line-height:1.6;color:#687b76}.dof-experience-controls select{width:100%;min-height:42px;border:1px solid #cbd9cf;border-radius:9px;background:#fff;padding:8px;color:#102f3a}.dof-experience-controls label{display:grid;gap:7px;font-size:12px;color:#344f4b}.dof-experience-controls input[type=range]{width:100%;accent-color:#477b64}.dof-experience-controls .dof-row{display:flex;gap:8px;flex-wrap:wrap}.dof-music-status{margin:8px 0 0!important;font-weight:600}@media(max-width:700px){.dof-experience-launch{bottom:68px;left:50%;width:auto;max-width:calc(100vw - 30px);min-height:42px;padding:10px 15px;border-radius:999px;font-size:11px;transform:translateX(-50%)}.dof-experience-launch:hover{transform:translate(-50%,-2px)}.dof-experience-panel{left:10px!important;right:10px!important;bottom:122px!important;transform:none;width:auto;max-width:none;max-height:calc(100dvh - 145px)}.dof-experience-controls .dof-row{display:flex;grid-template-columns:none}}';
+  document.head.appendChild(experienceStyle);
+
   const lang=make('label',{},controls);make('span',{text:'Panel and chat language / Idioma del panel y chat: '},lang);const select=make('select',{},lang);[['en','English'],['es','Español']].forEach(([v,t])=>make('option',{value:v,text:t},select));select.value=state.language;select.addEventListener('change',()=>{state.language=select.value;apply();renderWelcome()});
   const reset=make('button',{class:'dof-control',type:'button',text:'Reset preferences / Restablecer preferencias'},controls);reset.addEventListener('click',()=>{Object.assign(state,{size:'normal',dark:false,contrast:false,spacing:false,language:'en'});select.value='en';themeSelect.value='original';applyTheme('original');controls.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);apply()});
   // Blind and low-vision support: browser text-to-speech controls and a skip link.
