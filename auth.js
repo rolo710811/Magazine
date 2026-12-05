@@ -72,6 +72,11 @@
       } else {
         const { data, error } = await client.auth.signInWithPassword({ email, password });
         if (error) throw error;
+        const accountType = data.user && data.user.user_metadata && data.user.user_metadata.account_type;
+        if (accountType === "community") {
+          await client.auth.signOut();
+          throw new Error("This is a Community Account. Please sign in through the Community Account page.");
+        }
         if (data.user) await ensureArtistProfile(data.user);
         window.location.assign("dashboard.html");
       }
