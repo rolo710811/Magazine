@@ -33,7 +33,7 @@
   }
   function renderSaved(rows) {
     const root = document.getElementById("saved-stories");
-    root.innerHTML = rows.length ? rows.map(row => '<div class="library-entry"><a href="' + encodeURIComponent(row.url).replace(/%3A/g,":").replace(/%2F/g,"/") + '" target="_blank" rel="noopener noreferrer">' + escapeText(row.title) + '</a><small>' + escapeText(row.category || "Saved story") + ' · ' + new Date(row.created_at).toLocaleDateString() + '</small><button class="item-action" data-delete-story="' + row.id + '" type="button">Remove</button></div>').join("") : '<p class="library-empty">Your saved stories will appear here.</p>';
+    root.innerHTML = rows.length ? rows.map(row => '<div class="library-entry"><a href="' + escapeText(safeLink(row.url)) + '" target="_blank" rel="noopener noreferrer">' + escapeText(row.title) + '</a><small>' + escapeText(row.category || "Saved story") + ' · ' + new Date(row.created_at).toLocaleDateString() + '</small><button class="item-action" data-delete-story="' + row.id + '" type="button">Remove</button></div>').join("") : '<p class="library-empty">Your saved stories will appear here.</p>';
   }
   function escapeText(value) {
     return String(value || "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
