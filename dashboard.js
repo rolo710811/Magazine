@@ -48,6 +48,12 @@
       return;
     }
     currentUser = authData.user;
+    const accountType = currentUser.user_metadata && currentUser.user_metadata.account_type;
+    if (accountType === "community") {
+      await client.auth.signOut();
+      window.location.replace("community-account.html");
+      return;
+    }
     document.getElementById("account-email").textContent = currentUser.email || "Signed-in DOF artist";
     const { data: profile, error } = await client.from("artist_profiles")
       .select("artist_name,bio,location,website,profile_image,membership_type")
